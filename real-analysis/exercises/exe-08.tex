@@ -1,0 +1,379 @@
+\section{Упражнение - 03 ноември 2026 г.}
+
+\begin{problembox}{Задача 1}
+Дадена е редицата $(a_n)_{n\in\mathbb{N}}$, определена чрез
+\[
+a_1 = \lambda \neq 5, \qquad a_{n+1} = \frac{3a_n^2 - a_n + 2}{a_n - 5}.
+\]
+Да се изследва за сходимост в зависимост от параметъра $\lambda$.
+\end{problembox}
+
+\begin{solution}
+Да допуснем, че $(a_n)_{n\in\mathbb{N}}$ е сходяща, и нека $\lim_{n\to\infty} a_n = L$ ($L \neq 5$). С граничен преход в рекурентната връзка получаваме:
+\[
+L = \frac{3L^2 - L + 2}{L - 5} \iff L^2 - 5L = 3L^2 - L + 2 \iff 2L^2 + 4L + 2 = 0 \iff (L+1)^2 = 0 \implies L = -1.
+\]
+Следователно, ако $(a_n)_{n\in\mathbb{N}}$ е сходяща, то единствената ѝ възможна граница е $L = -1$.
+
+Изследваме монотонността чрез разликата $a_{n+1} - a_n$:
+\[
+a_{n+1} - a_n = \frac{3a_n^2 - a_n + 2}{a_n - 5} - a_n = \frac{3a_n^2 - a_n + 2 - a_n^2 + 5a_n}{a_n - 5} = \frac{2(a_n + 1)^2}{a_n - 5}.
+\]
+Оттук при $a_n \notin \{-1, 5\}$ имаме $\operatorname{sgn}(a_{n+1} - a_n) = \operatorname{sgn}(a_n - 5)$, а при $a_n = -1$ имаме $a_{n+1} - a_n = 0$.
+
+Изследваме разположението на $a_{n+1}$ спрямо $5$, $-1$ и $1$:
+\begin{align*}
+a_{n+1} - 5 &= \frac{3a_n^2 - a_n + 2}{a_n - 5} - 5 = \frac{3a_n^2 - 6a_n + 27}{a_n - 5} = \frac{3(a_n^2 - 2a_n + 9)}{a_n - 5}.
+\end{align*}
+Тъй като дискриминантата на $a_n^2 - 2a_n + 9$ е $D = 4 - 36 < 0$, имаме $a_n^2 - 2a_n + 9 > 0$ за всяко $a_n \in \mathbb{R}$, следователно при $a_n \neq 5$:
+\[
+\operatorname{sgn}(a_{n+1} - 5) = \operatorname{sgn}(a_n - 5).
+\]
+По-специално, ако $a_n \neq 5$, то и $a_{n+1} \neq 5$, т.е. редицата е коректно дефинирана за всяко $n \in \mathbb{N}$ при $\lambda \neq 5$.
+
+За сравнение с $-1$ и $1$ пресмятаме:
+\begin{align*}
+a_{n+1} - (-1) &= \frac{3a_n^2 - a_n + 2}{a_n - 5} + 1 = \frac{3a_n^2 - 3}{a_n - 5} = \frac{3(a_n - 1)(a_n + 1)}{a_n - 5}, \\
+a_{n+1} - 1 &= \frac{3a_n^2 - a_n + 2}{a_n - 5} - 1 = \frac{3a_n^2 - 2a_n + 7}{a_n - 5}.
+\end{align*}
+Тъй като за $3a_n^2 - 2a_n + 7$ имаме $D/4 = 1 - 21 < 0$, числителят е строго положителен, следователно $\operatorname{sgn}(a_{n+1} - 1) = \operatorname{sgn}(a_n - 5)$.
+
+Обобщаваме знаците в таблица в зависимост от стойността на $a_n$:
+\[
+\begin{array}{c|ccccccccc}
+a_n & (-\infty, -1) & -1 & (-1, 1) & 1 & (1, 5) & 5 & (5, +\infty) \\
+\hline
+a_{n+1} - a_n & - & 0 & - & - & - & \text{недеф.} & + \\
+a_{n+1} - (-1) & - & 0 & + & 0 & - & \text{недеф.} & + \\
+a_{n+1} - 1 & - & - & - & - & - & \text{недеф.} & + \\
+a_{n+1} - 5 & - & - & - & - & - & \text{недеф.} & +
+\end{array}
+\]
+
+Разглеждаме следните случаи за $\lambda$:
+\begin{itemize}
+    \item \textbf{I случай:} $\lambda < -1$. Тогава $a_1 < -1$, откъдето $a_2 - a_1 < 0$ и $a_2 - (-1) < 0$, т.е. $a_2 < a_1 < -1$. По индукция $a_{n+1} < a_n < -1$ за всяко $n \in \mathbb{N}$. Редицата $(a_n)_{n\in\mathbb{N}}$ е строго намаляваща. Тя е неограничена отдолу (ако беше ограничена отдолу, щеше да е сходяща към $L = -1$, което е невъзможно при $a_n < a_1 < -1$). Следователно $\lim_{n\to\infty} a_n = -\infty$.
+    
+    \item \textbf{II случай:} $\lambda = -1$. От $a_1 = -1$ следва $a_2 - (-1) = 0$, т.е. $a_2 = -1$. По индукция $a_n = -1$ за всяко $n \in \mathbb{N}$ (постоянна редица), следователно $\lim_{n\to\infty} a_n = -1$.
+    
+    \item \textbf{III случай:} $\lambda \in (-1, 1)$. Тогава $a_2 > -1$ и $a_2 < 1$, т.е. $a_2 \in (-1, 1)$. По индукция $a_n \in (-1, 1)$ за всяко $n \in \mathbb{N}$. От таблицата $a_{n+1} - a_n < 0$ за всяко $n \in \mathbb{N}$, следователно $(a_n)_{n\in\mathbb{N}}$ е намаляваща и ограничена отдолу от $-1$, откъдето $\lim_{n\to\infty} a_n = -1$.
+    
+    \item \textbf{IV случай:} $\lambda = 1$. От $a_1 = 1$ имаме $a_2 = \frac{3 - 1 + 2}{1 - 5} = -1$, с което редицата се свежда до II случай и $\lim_{n\to\infty} a_n = -1$.
+    
+    \item \textbf{V случай:} $\lambda \in (1, 5)$. Тогава $a_2 - (-1) < 0$, т.е. $a_2 < -1$, с което редицата се свежда до I случай и $\lim_{n\to\infty} a_n = -\infty$.
+    
+    \item \textbf{VI случай:} $\lambda > 5$. Тогава $a_2 - a_1 > 0$ и $a_2 - 5 > 0$, т.е. $a_2 > a_1 > 5$. По индукция $a_{n+1} > a_n > 5$ за всяко $n \in \mathbb{N}$. Редицата $(a_n)_{n\in\mathbb{N}}$ е растяща и неограничена отгоре (тъй като единствената възможна крайна граница е $-1$), следователно $\lim_{n\to\infty} a_n = +\infty$.
+\end{itemize}
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се изследва за сходимост и да се намери границата на редицата $(a_n)_{n\in\mathbb{N}}$, зададена с
+\[
+a_1 = 1, \qquad a_{n+1} = 1 + \frac{1}{1 + a_n}.
+\]
+\end{problembox}
+
+\begin{solution}
+Очевидно $a_n > 0$ за всяко $n \in \mathbb{N}$. Да допуснем, че $(a_n)_{n\in\mathbb{N}}$ е сходяща и $L = \lim_{n\to\infty} a_n$. Тъй като $a_n > 0$, имаме $L \ge 0$ (и $L \neq -1$). Преминавайки към граница, получаваме:
+\[
+L = 1 + \frac{1}{1+L} \iff (L-1)(L+1) = 1 \iff L^2 - 1 = 1 \iff L = \pm\sqrt{2}.
+\]
+Тъй като $L \ge 0$, единственият кандидат за граница е $L = \sqrt{2}$.
+
+Пресмятаме разликата $a_{n+1} - a_n$:
+\[
+a_{n+1} - a_n = 1 + \frac{1}{1+a_n} - a_n = \frac{1 + a_n + 1 - a_n - a_n^2}{1+a_n} = \frac{2 - a_n^2}{1+a_n} = \frac{(\sqrt{2}-a_n)(\sqrt{2}+a_n)}{1+a_n}.
+\]
+За да проследим знака на $\sqrt{2} - a_{n+1}$, разглеждаме $2 - a_{n+1}^2$:
+\begin{align*}
+2 - a_{n+1}^2 &= 2 - \left(1 + \frac{1}{1+a_n}\right)^2 = 1 - \frac{2}{1+a_n} - \frac{1}{(1+a_n)^2} \\
+&= \frac{(1+a_n)^2 - 2(1+a_n) - 1}{(1+a_n)^2} = \frac{a_n^2 - 2}{(1+a_n)^2}.
+\end{align*}
+Следователно $\operatorname{sgn}(2 - a_{n+1}^2) = \operatorname{sgn}(a_n^2 - 2)$. Понеже $a_n > 0$, получаваме:
+\[
+a_n > \sqrt{2} \implies a_{n+1} < \sqrt{2}, \qquad a_n < \sqrt{2} \implies a_{n+1} > \sqrt{2}.
+\]
+Тъй като $a_1 = 1 < \sqrt{2}$, по индукция следва:
+\[
+a_{2k} > \sqrt{2}, \qquad a_{2k-1} < \sqrt{2} \qquad \forall k \in \mathbb{N}.
+\]
+
+Сега изследваме подредиците с четни и нечетни индекси чрез $a_{n+2} - a_n$:
+\begin{align*}
+a_{n+2} - a_n &= 1 + \frac{1}{1 + a_{n+1}} - a_n = 1 + \frac{1}{2 + \frac{1}{1+a_n}} - a_n = 1 + \frac{1+a_n}{3+2a_n} - a_n \\
+&= \frac{3 + 2a_n + 1 + a_n - 3a_n - 2a_n^2}{3+2a_n} = \frac{4 - 2a_n^2}{3+2a_n} = \frac{2(\sqrt{2}-a_n)(\sqrt{2}+a_n)}{3+2a_n}.
+\end{align*}
+Тъй като $3+2a_n > 0$ и $\sqrt{2}+a_n > 0$, имаме $\operatorname{sgn}(a_{n+2} - a_n) = \operatorname{sgn}(\sqrt{2} - a_n)$:
+\begin{itemize}
+    \item Ако $n = 2k$ е четно, то $a_{2k} > \sqrt{2} \implies a_{2k+2} - a_{2k} < 0$. Подредицата $(a_{2k})_{k\in\mathbb{N}}$ е намаляваща и ограничена отдолу от $\sqrt{2}$, следователно е сходяща. Нека $\lim_{k\to\infty} a_{2k} = L_1 \ge \sqrt{2}$.
+    \item Ако $n = 2k-1$ е нечетно, то $a_{2k-1} < \sqrt{2} \implies a_{2k+1} - a_{2k-1} > 0$. Подредицата $(a_{2k-1})_{k\in\mathbb{N}}$ е растяща и ограничена отгоре от $\sqrt{2}$, следователно е сходяща. Нека $\lim_{k\to\infty} a_{2k-1} = L_2$ ($1 \le L_2 \le \sqrt{2}$).
+\end{itemize}
+
+Извършвайки граничен преход в $a_{2k+1} = 1 + \frac{1}{1+a_{2k}}$ и $a_{2k+2} = 1 + \frac{1}{1+a_{2k+1}}$, получаваме:
+\[
+L_2 = 1 + \frac{1}{1+L_1} = \frac{2+L_1}{1+L_1}, \qquad L_1 = 1 + \frac{1}{1+L_2} = \frac{2+L_2}{1+L_2}.
+\]
+Заместваме $L_2$ във второто равенство:
+\[
+L_1 = \frac{2 + \frac{2+L_1}{1+L_1}}{1 + \frac{2+L_1}{1+L_1}} = \frac{4 + 3L_1}{3 + 2L_1} \implies 3L_1 + 2L_1^2 = 4 + 3L_1 \implies 2L_1^2 = 4 \implies L_1^2 = 2.
+\]
+Понеже $L_1 > 0$, следва $L_1 = \sqrt{2}$, откъдето и $L_2 = \frac{2+\sqrt{2}}{1+\sqrt{2}} = \sqrt{2}$. Тъй като $\lim_{k\to\infty} a_{2k} = \lim_{k\to\infty} a_{2k-1} = \sqrt{2}$, заключаваме, че
+\[
+\lim_{n\to\infty} a_n = \sqrt{2}.
+\]
+\end{solution}
+
+\section*{Обратни тригонометрични функции и гранични суми}
+
+\begin{problembox}{Задача 1}
+Да се докаже, че за $x \in (0, 1]$ е изпълнено равенството
+\[
+\operatorname{arctg}\left(\frac{\sqrt{1+x^2} + \sqrt{1-x^2}}{\sqrt{1+x^2} - \sqrt{1-x^2}}\right) - \frac{1}{2}\arccos(x^2) = \frac{\pi}{4}.
+\]
+\end{problembox}
+
+\begin{solution}
+Полагаме $\alpha = \arccos(x^2)$. Тогава $\cos\alpha = x^2$. Тъй като $x \in (0, 1]$, имаме $x^2 \in (0, 1]$, откъдето $\alpha \in \left[0, \frac{\pi}{2}\right)$.
+
+Използваме формулите за половин ъгъл:
+\[
+1 + \cos\alpha = 2\cos^2\frac{\alpha}{2}, \qquad 1 - \cos\alpha = 2\sin^2\frac{\alpha}{2}.
+\]
+Заместваме в левия израз:
+\begin{align*}
+\operatorname{arctg}\left(\frac{\sqrt{1+\cos\alpha} + \sqrt{1-\cos\alpha}}{\sqrt{1+\cos\alpha} - \sqrt{1-\cos\alpha}}\right) - \frac{\alpha}{2}
+&= \operatorname{arctg}\left(\frac{\sqrt{2\cos^2\frac{\alpha}{2}} + \sqrt{2\sin^2\frac{\alpha}{2}}}{\sqrt{2\cos^2\frac{\alpha}{2}} - \sqrt{2\sin^2\frac{\alpha}{2}}}\right) - \frac{\alpha}{2}.
+\end{align*}
+Тъй като $\frac{\alpha}{2} \in \left[0, \frac{\pi}{4}\right)$, имаме $\sin\frac{\alpha}{2} \ge 0$, $\cos\frac{\alpha}{2} > 0$ и $\cos\frac{\alpha}{2} > \sin\frac{\alpha}{2}$. Съкращаваме на $\sqrt{2}$ и умножаваме числителя и знаменателя с $\frac{\sqrt{2}}{2} = \sin\frac{\pi}{4} = \cos\frac{\pi}{4}$:
+\begin{align*}
+\operatorname{arctg}\left(\frac{\frac{\sqrt{2}}{2}\cos\frac{\alpha}{2} + \frac{\sqrt{2}}{2}\sin\frac{\alpha}{2}}{\frac{\sqrt{2}}{2}\cos\frac{\alpha}{2} - \frac{\sqrt{2}}{2}\sin\frac{\alpha}{2}}\right) - \frac{\alpha}{2}
+&= \operatorname{arctg}\left(\frac{\sin\left(\frac{\alpha}{2} + \frac{\pi}{4}\right)}{\cos\left(\frac{\alpha}{2} + \frac{\pi}{4}\right)}\right) - \frac{\alpha}{2} \\
+&= \operatorname{arctg}\left(\operatorname{tg}\left(\frac{\alpha}{2} + \frac{\pi}{4}\right)\right) - \frac{\alpha}{2}.
+\end{align*}
+Тъй като $\frac{\alpha}{2} \in \left[0, \frac{\pi}{4}\right) \implies \frac{\alpha}{2} + \frac{\pi}{4} \in \left[\frac{\pi}{4}, \frac{\pi}{2}\right) \subset \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, получаваме:
+\[
+\frac{\alpha}{2} + \frac{\pi}{4} - \frac{\alpha}{2} = \frac{\pi}{4}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се докаже, че за $x > 0$ е изпълнено равенството
+\[
+\operatorname{arctg}\sqrt{x(x+1)} + \arcsin\frac{1}{\sqrt{x^2+x+1}} = \frac{\pi}{2}.
+\]
+\end{problembox}
+
+\begin{solution}
+Нека $\alpha = \arcsin\frac{1}{\sqrt{x^2+x+1}}$. При $x > 0$ имаме $x^2 + x + 1 > 1$, следователно $\sin\alpha = \frac{1}{\sqrt{x^2+x+1}} \in (0, 1)$, откъдето $\alpha \in \left(0, \frac{\pi}{2}\right)$.
+
+Повдигаме на квадрат и изразяваме $x^2 + x$:
+\[
+x^2 + x + 1 = \frac{1}{\sin^2\alpha} \implies x^2 + x = \frac{1}{\sin^2\alpha} - 1 = \frac{\cos^2\alpha}{\sin^2\alpha} = \operatorname{ctg}^2\alpha.
+\]
+Тъй като $x > 0$ и $\alpha \in \left(0, \frac{\pi}{2}\right)$, то $\operatorname{ctg}\alpha > 0$, откъдето:
+\[
+\sqrt{x(x+1)} = \sqrt{x^2+x} = \operatorname{ctg}\alpha = \operatorname{tg}\left(\frac{\pi}{2} - \alpha\right).
+\]
+Понеже $\frac{\pi}{2} - \alpha \in \left(0, \frac{\pi}{2}\right) \subset \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, заместваме в дадения израз:
+\[
+\operatorname{arctg}\sqrt{x^2+x} + \alpha = \operatorname{arctg}\left(\operatorname{tg}\left(\frac{\pi}{2}-\alpha\right)\right) + \alpha = \frac{\pi}{2} - \alpha + \alpha = \frac{\pi}{2}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се намери границата
+\[
+\lim_{n\to\infty} \sum_{k=1}^n \frac{n^3 - \sqrt{n^2+k}}{2n^4 + \sqrt{n^3-k^2}}.
+\]
+\end{problembox}
+
+\begin{solution}
+За всяко $k \in \{1, 2, \dots, n\}$ и $n \ge 2$ имаме:
+\[
+\sqrt{n^2+1} \le \sqrt{n^2+k} \le \sqrt{n^2+n} \implies 0 < n^3 - \sqrt{n^2+n} \le n^3 - \sqrt{n^2+k} \le n^3 - \sqrt{n^2+1},
+\]
+а за знаменателя:
+\[
+0 < 2n^4 + \sqrt{n^3-n^2} \le 2n^4 + \sqrt{n^3-k^2} \le 2n^4 + \sqrt{n^3-1}.
+\]
+Тогава за всяко $k \in \{1, 2, \dots, n\}$ и $n \ge 2$:
+\[
+\frac{n^3 - \sqrt{n^2+n}}{2n^4 + \sqrt{n^3-1}} \le \frac{n^3 - \sqrt{n^2+k}}{2n^4 + \sqrt{n^3-k^2}} \le \frac{n^3 - \sqrt{n^2+1}}{2n^4 + \sqrt{n^3-n^2}}.
+\]
+Сумирайки по $k$ от $1$ до $n$, получаваме $a_n \le b_n \le c_n$, където:
+\[
+a_n = \sum_{k=1}^n \frac{n^3 - \sqrt{n^2+n}}{2n^4 + \sqrt{n^3-1}} = n \cdot \frac{n^3 - \sqrt{n^2+n}}{2n^4 + \sqrt{n^3-1}}, \qquad
+c_n = \sum_{k=1}^n \frac{n^3 - \sqrt{n^2+1}}{2n^4 + \sqrt{n^3-n^2}} = n \cdot \frac{n^3 - \sqrt{n^2+1}}{2n^4 + \sqrt{n^3-n^2}},
+\]
+а $b_n = \sum_{k=1}^n \frac{n^3 - \sqrt{n^2+k}}{2n^4 + \sqrt{n^3-k^2}}$. Пресмятаме границите на $a_n$ и $c_n$:
+\[
+\lim_{n\to\infty} a_n = \lim_{n\to\infty} \frac{n^4 - n\sqrt{n^2+n}}{2n^4 + \sqrt{n^3-1}} = \lim_{n\to\infty} \frac{1 - \frac{\sqrt{n^2+n}}{n^3}}{2 + \frac{\sqrt{n^3-1}}{n^4}} = \frac{1}{2},
+\]
+и аналогично $\lim_{n\to\infty} c_n = \frac{1}{2}$. По теоремата за двамата полицаи следва:
+\[
+\lim_{n\to\infty} b_n = \frac{1}{2}.
+\]
+\end{solution}
+
+\section*{Допълнителни задачи за рекурентни редици}
+
+\begin{problembox}{Задача 1}
+Да се изследва за сходимост в зависимост от $\lambda \neq -5$ редицата
+\[
+a_1 = \lambda, \qquad a_{n+1} = \frac{3a_n^2 + a_n + 2}{a_n + 5}.
+\]
+\end{problembox}
+
+\begin{solution}
+Ако $(a_n)_{n\in\mathbb{N}}$ клони към крайната граница $L \neq -5$, то:
+\[
+L = \frac{3L^2 + L + 2}{L + 5} \iff 2L^2 - 4L + 2 = 0 \iff (L-1)^2 = 0 \implies L = 1.
+\]
+Пресмятаме разликите:
+\begin{align*}
+a_{n+1} - a_n &= \frac{2(a_n-1)^2}{a_n+5}, &
+a_{n+1} + 5 &= \frac{3(a_n^2 + 2a_n + 9)}{a_n + 5}, \\
+a_{n+1} - 1 &= \frac{3(a_n-1)(a_n+1)}{a_n+5}, &
+a_{n+1} + 1 &= \frac{3a_n^2 + 2a_n + 7}{a_n + 5}.
+\end{align*}
+Понеже $a_n^2 + 2a_n + 9 > 0$ и $3a_n^2 + 2a_n + 7 > 0$ за всяко $a_n \in \mathbb{R}$, при $a_n \neq -5$ имаме $\operatorname{sgn}(a_{n+1} + 5) = \operatorname{sgn}(a_{n+1} + 1) = \operatorname{sgn}(a_n + 5)$, откъдето $a_n \neq -5$ за всяко $n \in \mathbb{N}$. Аналогично на Задача 1 от първото упражнение получаваме:
+\begin{itemize}
+    \item При $\lambda > 1$: $a_{n+1} > a_n > 1$ (растяща, неограничена отгоре) $\implies \lim_{n\to\infty} a_n = +\infty$.
+    \item При $\lambda = 1$: $a_n = 1, \; \forall n \in \mathbb{N} \implies \lim_{n\to\infty} a_n = 1$.
+    \item При $\lambda \in (-1, 1)$: $a_n \in (-1, 1)$ и $a_{n+1} > a_n$ (растяща и ограничена отгоре от $1$) $\implies \lim_{n\to\infty} a_n = 1$.
+    \item При $\lambda = -1$: $a_2 = 1$, свежда се до случая $\lambda = 1 \implies \lim_{n\to\infty} a_n = 1$.
+    \item При $\lambda \in (-5, -1)$: $a_2 > 1$, свежда се до случая $\lambda > 1 \implies \lim_{n\to\infty} a_n = +\infty$.
+    \item При $\lambda < -5$: $a_{n+1} < a_n < -5$ (намаляваща, неограничена отдолу) $\implies \lim_{n\to\infty} a_n = -\infty$.
+\end{itemize}
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се изследва за сходимост и да се намери границата на редицата
+\[
+a_1 = \lambda, \qquad a_{n+1} = \sqrt{7a_n - 12}, \qquad \lambda \ge 3.
+\]
+\end{problembox}
+
+\begin{solution}
+За да е дефиниран коренът, трябва $7a_n - 12 \ge 0 \iff a_n \ge \frac{12}{7}$. Понеже $a_1 = \lambda \ge 3 > \frac{12}{7}$, имаме $a_2 = \sqrt{7a_1 - 12} \ge \sqrt{21 - 12} = 3$, и по индукция $a_n \ge 3$ за всяко $n \in \mathbb{N}$.
+
+Кандидатите за граница $L$ удовлетворяват:
+\[
+L = \sqrt{7L - 12} \implies L^2 - 7L + 12 = 0 \iff (L-4)(L-3) = 0 \implies L_1 = 3 \text{ или } L_2 = 4.
+\]
+Изследваме знака на $a_{n+1} - a_n$ и положението на $a_{n+1}$ спрямо $3$ и $4$:
+\begin{align*}
+a_{n+1} - a_n &= \sqrt{7a_n - 12} - a_n = \frac{7a_n - 12 - a_n^2}{\sqrt{7a_n - 12} + a_n} = -\frac{(a_n - 3)(a_n - 4)}{\sqrt{7a_n - 12} + a_n}, \\
+a_{n+1} - 3 &= \sqrt{7a_n - 12} - 3 = \frac{7(a_n - 3)}{\sqrt{7a_n - 12} + 3}, \\
+a_{n+1} - 4 &= \sqrt{7a_n - 12} - 4 = \frac{7(a_n - 4)}{\sqrt{7a_n - 12} + 4}.
+\end{align*}
+Разглеждаме следните случаи за $\lambda \ge 3$:
+\begin{itemize}
+    \item При $\lambda = 3$: по индукция $a_n = 3$ за всяко $n \in \mathbb{N}$, следователно $\lim_{n\to\infty} a_n = 3$.
+    \item При $\lambda \in (3, 4)$: по индукция $a_n \in (3, 4)$ за всяко $n \in \mathbb{N}$. Тогава $a_{n+1} - a_n > 0$, т.е. $(a_n)_{n\in\mathbb{N}}$ е растяща и ограничена отгоре от $4$, следователно клони към $L \in (3, 4]$, откъдето $\lim_{n\to\infty} a_n = 4$.
+    \item При $\lambda = 4$: по индукция $a_n = 4$ за всяко $n \in \mathbb{N}$, следователно $\lim_{n\to\infty} a_n = 4$.
+    \item При $\lambda > 4$: по индукция $a_n > 4$ за всяко $n \in \mathbb{N}$. Тогава $a_{n+1} - a_n < 0$, т.е. $(a_n)_{n\in\mathbb{N}}$ е намаляваща и ограничена отдолу от $4$, следователно клони към $L \ge 4$, откъдето $\lim_{n\to\infty} a_n = 4$.
+\end{itemize}
+\end{solution}
+
+\section*{Граници на числови редици}
+
+\begin{problembox}{Задача 1}
+Да се намери границата $\displaystyle \lim_{n\to\infty} \sqrt[n]{\frac{n^2 + 4^n}{n + 5^n}}$.
+\end{problembox}
+
+\begin{solution}
+Преобразуваме израза под границата:
+\[
+\lim_{n\to\infty} \frac{\sqrt[n]{n^2 + 4^n}}{\sqrt[n]{n + 5^n}}
+= \lim_{n\to\infty} \frac{\sqrt[n]{4^n\left(\frac{n^2}{4^n} + 1\right)}}{\sqrt[n]{5^n\left(\frac{n}{5^n} + 1\right)}}
+= \lim_{n\to\infty} \frac{4 \cdot \sqrt[n]{\frac{n^2}{4^n} + 1}}{5 \cdot \sqrt[n]{\frac{n}{5^n} + 1}}.
+\]
+Тъй като $\frac{n^2}{4^n} \to 0$ и $\frac{n}{5^n} \to 0$, за достатъчно големи $n$ имаме $1 \le 1 + \frac{n^2}{4^n} \le 2$ и $1 \le 1 + \frac{n}{5^n} \le 2$. Понеже $\lim_{n\to\infty} \sqrt[n]{2} = 1$, по теоремата за двамата полицаи $\sqrt[n]{\frac{n^2}{4^n} + 1} \to 1$ и $\sqrt[n]{\frac{n}{5^n} + 1} \to 1$. Следователно:
+\[
+\lim_{n\to\infty} \sqrt[n]{\frac{n^2 + 4^n}{n + 5^n}} = \frac{4}{5}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се намери границата $\displaystyle \lim_{n\to\infty} \frac{n\sqrt[n]{\lg n}}{\left(1 + \frac{1}{n}\right)^{n^2}}$.
+\end{problembox}
+
+\begin{solution}
+Имаме неопределеност от вида $\left[\frac{\infty}{\infty}\right]$. За $n \ge 2$ са изпълнени неравенствата $0 < \lg n < n$ и $\left(1 + \frac{1}{n}\right)^n \ge 2$, откъдето $\left(1 + \frac{1}{n}\right)^{n^2} = \left[\left(1 + \frac{1}{n}\right)^n\right]^n \ge 2^n$. Следователно за всяко $n \ge 2$:
+\[
+0 < \frac{n\sqrt[n]{\lg n}}{\left(1 + \frac{1}{n}\right)^{n^2}} < \frac{n\sqrt[n]{n}}{2^n}.
+\]
+Означаваме $a_n = 0$ и $c_n = \frac{n\sqrt[n]{n}}{2^n}$. Тъй като $\lim_{n\to\infty} \frac{n}{2^n} = 0$ и $\lim_{n\to\infty} \sqrt[n]{n} = 1$, имаме:
+\[
+\lim_{n\to\infty} a_n = 0, \qquad \lim_{n\to\infty} c_n = \lim_{n\to\infty} \frac{n}{2^n} \cdot \sqrt[n]{n} = 0.
+\]
+По теоремата за двамата полицаи получаваме:
+\[
+\lim_{n\to\infty} \frac{n\sqrt[n]{\lg n}}{\left(1 + \frac{1}{n}\right)^{n^2}} = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се намери границата $\displaystyle \lim_{n\to\infty} \frac{\lg(n^2 + 2n - \cos n + 1)}{1 + \ln(n+1)}$.
+\end{problembox}
+
+\begin{solution}
+Изнасяме най-високите степени на $n$ под логаритмите и използваме смяна на основата $\lg n = \frac{\ln n}{\ln 10}$:
+\begin{align*}
+\lim_{n\to\infty} \frac{\lg(n^2 + 2n - \cos n + 1)}{1 + \ln(n+1)}
+&= \lim_{n\to\infty} \frac{\lg\left[n^2\left(1 + \frac{2}{n} + \frac{1 - \cos n}{n^2}\right)\right]}{1 + \ln\left[n\left(1 + \frac{1}{n}\right)\right]} \\
+&= \lim_{n\to\infty} \frac{2\lg n + \lg\left(1 + \frac{2}{n} + \frac{1 - \cos n}{n^2}\right)}{1 + \ln n + \ln\left(1 + \frac{1}{n}\right)}.
+\end{align*}
+Разделяме числителя и знаменателя на $\ln n$ (за $n \ge 2$):
+\[
+= \lim_{n\to\infty} \frac{2\frac{\lg n}{\ln n} + \frac{\lg\left(1 + \frac{2}{n} + \frac{1 - \cos n}{n^2}\right)}{\ln n}}{\frac{1}{\ln n} + 1 + \frac{\ln\left(1 + \frac{1}{n}\right)}{\ln n}}
+= \lim_{n\to\infty} \frac{\frac{2\ln n}{\ln 10 \cdot \ln n} + \frac{\lg\left(1 + \frac{2}{n} + \frac{1 - \cos n}{n^2}\right)}{\ln n}}{\frac{1}{\ln n} + 1 + \frac{\ln\left(1 + \frac{1}{n}\right)}{\ln n}}.
+\]
+Тъй като $\frac{2}{n} + \frac{1-\cos n}{n^2} \to 0$, $\frac{1}{n} \to 0$ и $\ln n \to \infty$, то $\lg\left(1 + \frac{2}{n} + \frac{1-\cos n}{n^2}\right) \to \lg 1 = 0$ и $\ln\left(1 + \frac{1}{n}\right) \to \ln 1 = 0$. Следователно:
+\[
+\lim_{n\to\infty} \frac{\lg(n^2 + 2n - \cos n + 1)}{1 + \ln(n+1)} = \frac{2}{\ln 10}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 4}
+Да се намери границата $\displaystyle \lim_{n\to\infty} (n + 1 + n\cos n)^{\frac{1}{2n + n\cos n}}$.
+\end{problembox}
+
+\begin{solution}
+За всяко $n \in \mathbb{N}$ имаме $-1 \le \cos n \le 1$, откъдето:
+\[
+1 \le n + 1 + n\cos n \le 2n + 1, \qquad n \le 2n + n\cos n \le 3n.
+\]
+Така основата е $\ge 1 > 0$, а знаменателят в степенния показател е положителен. Представяме общия член във вида $e^{b_n}$, където:
+\[
+b_n = \frac{\ln(n + 1 + n\cos n)}{2n + n\cos n}.
+\]
+От горните неравенства и монотонността на $\ln x$ следва, че за всяко $n \in \mathbb{N}$:
+\[
+0 = \frac{\ln 1}{2n + n\cos n} \le \frac{\ln(n + 1 + n\cos n)}{2n + n\cos n} \le \frac{\ln(2n + 1)}{n}.
+\]
+Тъй като $\lim_{n\to\infty} \frac{\ln(2n + 1)}{n} = 0$, по теоремата за двамата полицаи получаваме $\lim_{n\to\infty} b_n = 0$. По непрекъснатост на показателната функция $e^x$:
+\[
+\lim_{n\to\infty} (n + 1 + n\cos n)^{\frac{1}{2n + n\cos n}} = \lim_{n\to\infty} e^{b_n} = e^0 = 1.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 5}
+Да се намери границата $\displaystyle \lim_{n\to\infty} \frac{\ln(n!)}{n^2}$.
+\end{problembox}
+
+\begin{solution}
+Използваме свойството на логаритъма $\ln(n!) = \ln(1 \cdot 2 \cdots n) = \ln 1 + \ln 2 + \dots + \ln n$. Тъй като $0 = \ln 1 \le \ln k \le \ln n$ за всяко $k \in \{1, 2, \dots, n\}$, имаме:
+\[
+0 \le \frac{\ln 1 + \ln 2 + \dots + \ln n}{n^2} \le \frac{n \cdot \ln n}{n^2} = \frac{\ln n}{n}.
+\]
+Означаваме $a_n = 0$, $b_n = \frac{\ln(n!)}{n^2}$ и $c_n = \frac{\ln n}{n}$. Имаме $a_n \le b_n \le c_n$ за всяко $n \in \mathbb{N}$, като:
+\[
+\lim_{n\to\infty} a_n = 0, \qquad \lim_{n\to\infty} c_n = \lim_{n\to\infty} \frac{\ln n}{n} = 0.
+\]
+По теоремата за двамата полицаи следва:
+\[
+\lim_{n\to\infty} \frac{\ln(n!)}{n^2} = 0.
+\]
+\end{solution}

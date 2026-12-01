@@ -1,0 +1,293 @@
+\section{Упражнение - 26 октомври 2026 г.}
+
+\begin{problembox}{Задача 1}
+Да се намери границата
+\[
+\lim_{n\to\infty} \sum_{k=1}^{n+1} \frac{(2n)^2}{\sqrt{n^6 + 2k - 1}}.
+\]
+\end{problembox}
+\begin{solution}
+За всяко $k \in \{1, \dots, n+1\}$ е изпълнено:
+\[
+\frac{(2n)^2}{\sqrt{n^6 + 2(n+1) - 1}} \le \frac{(2n)^2}{\sqrt{n^6 + 2k - 1}} \le \frac{(2n)^2}{\sqrt{n^6 + 2\cdot 1 - 1}},
+\]
+т.е.
+\[
+\frac{(2n)^2}{\sqrt{n^6 + 2n + 1}} \le \frac{(2n)^2}{\sqrt{n^6 + 2k - 1}} \le \frac{(2n)^2}{\sqrt{n^6 + 1}}.
+\]
+Сумираме по $k$ от $1$ до $n+1$:
+\[
+\sum_{k=1}^{n+1} \frac{(2n)^2}{\sqrt{n^6 + 2n + 1}} \le \sum_{k=1}^{n+1} \frac{(2n)^2}{\sqrt{n^6 + 2k - 1}} \le \sum_{k=1}^{n+1} \frac{(2n)^2}{\sqrt{n^6 + 1}},
+\]
+откъдето
+\[
+\frac{(n+1)(2n)^2}{\sqrt{n^6 + 2n + 1}} \le \sum_{k=1}^{n+1} \frac{(2n)^2}{\sqrt{n^6 + 2k - 1}} \le \frac{(n+1)(2n)^2}{\sqrt{n^6 + 1}}.
+\]
+Преобразуваме лявата и дясната граница:
+\[
+\frac{n^3\left(1 + \frac{1}{n}\right)\cdot 4}{n^3\sqrt{1 + \frac{2}{n^5} + \frac{1}{n^6}}} \le \sum_{k=1}^{n+1} \frac{(2n)^2}{\sqrt{n^6 + 2k - 1}} \le \frac{n^3\left(1 + \frac{1}{n}\right)\cdot 4}{n^3\sqrt{1 + \frac{1}{n^6}}}.
+\]
+Тъй като при $n \to \infty$ и двете гранични редици клонят към $4$, по теоремата за двата милиционера получаваме:
+\[
+\lim_{n\to\infty} \sum_{k=1}^{n+1} \frac{(2n)^2}{\sqrt{n^6 + 2k - 1}} = 4.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се намери границата
+\[
+\lim_{n\to\infty} \frac{(-6)^n - 5^{n+1}}{(-6)^{n+1} + 5^n}.
+\]
+\end{problembox}
+\begin{solution}
+Изнасяме $(-6)^n$ в числителя и знаменателя:
+\[
+\lim_{n\to\infty} \frac{(-6)^n - 5^{n+1}}{(-6)^{n+1} + 5^n}
+= \lim_{n\to\infty} \frac{(-6)^n \left(1 - 5\cdot \left(-\frac{5}{6}\right)^n\right)}{(-6)^n \left(-6 + \left(\frac{5}{-6}\right)^n\right)}
+= -\frac{1}{6},
+\]
+тъй като $\lim_{n\to\infty} \left(-\frac{5}{6}\right)^n = 0$.
+\end{solution}
+
+\paragraph*{Някои важни редици}
+\begin{enumerate}
+    \item[0.)] $\lim_{n\to\infty}\frac{\ln(n)}{n^k} = 0, \quad k > 0$
+    \item[1.)] $\lim_{n\to\infty}\frac{n^k}{a^n} = 0, \quad k > 0, a > 1$
+    \item[2.)] $\lim_{n\to\infty}\frac{a^n}{n!} = 0, \quad a > 1$
+\end{enumerate}
+
+\begin{problembox}{Задача 3}
+Да се намери границата
+\[
+\lim_{n\to\infty} \frac{n^3 + \sin(7n)}{3^n + \cos(3n)}.
+\]
+\end{problembox}
+\begin{solution}
+Изнасяме $n^3$ в числителя и $3^n$ в знаменателя:
+\[
+\lim_{n\to\infty} \frac{n^3 + \sin(7n)}{3^n + \cos(3n)}
+= \lim_{n\to\infty} \frac{n^3}{3^n} \cdot \frac{1 + \frac{\sin(7n)}{n^3}}{1 + \frac{\cos(3n)}{3^n}} = 0,
+\]
+тъй като $\lim_{n\to\infty} \frac{\sin(7n)}{n^3} = 0$, $\lim_{n\to\infty} \frac{\cos(3n)}{3^n} = 0$ и $\lim_{n\to\infty} \frac{n^3}{3^n} = 0$ (вж. Задача 4).
+\end{solution}
+
+\begin{problembox}{Задача 4}
+Да се докаже, че $\lim_{n\to\infty} \frac{n^3}{3^n} = 0$.
+\end{problembox}
+\begin{solution}
+За $n \ge 4$ използваме бинома на Нютон:
+\[
+3^n = (1 + 2)^n = 1 + \binom{n}{1}\cdot 2 + \binom{n}{2}\cdot 2^2 + \dots + \binom{n}{n} 2^n.
+\]
+Следователно за $n \ge 4$:
+\[
+3^n > \binom{n}{4}\cdot 2^4 = \frac{2}{3} n(n-1)(n-2)(n-3).
+\]
+Тогава
+\[
+0 < \frac{n^3}{3^n} < \frac{n^3}{\frac{2}{3} n(n-1)(n-2)(n-3)}.
+\]
+Означаваме $a_n = 0$ и $c_n = \frac{n^3}{\frac{2}{3} n(n-1)(n-2)(n-3)}$. Правим граничен преход при $n \to \infty$:
+\[
+\lim_{n\to\infty} a_n = 0, \qquad \lim_{n\to\infty} c_n = \lim_{n\to\infty} \frac{n^2}{\frac{2}{3}(n-1)(n-2)(n-3)} = 0.
+\]
+Следователно
+\[
+\lim_{n\to\infty} \frac{n^3}{3^n} = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 5}
+Да се докаже, че $\lim_{n\to\infty} \frac{3^n}{n!} = 0$.
+\end{problembox}
+\begin{solution}
+За $n \ge 4$ разписваме общия член:
+\[
+\frac{3^n}{n!} = \frac{3^n}{1\cdot 2\cdot 3\cdot 4\cdot 5 \cdots n}
+= \frac{1}{3!} \cdot \frac{3^n}{4\cdot 5 \cdots n}
+= \frac{3^3}{3!} \left(\frac{3}{4}\right)\left(\frac{3}{5}\right)\cdots\left(\frac{3}{n}\right)
+= \frac{9}{2} \left(\frac{3}{4}\right)\left(\frac{3}{5}\right)\cdots\left(\frac{3}{n}\right).
+\]
+Тъй като за всяко $k \in \{4, 5, \dots, n\}$ имаме $\frac{3}{k} \le \frac{3}{4}$ (общо $n-3$ множителя), получаваме:
+\[
+0 < \frac{9}{2}\left(\frac{3}{4}\right)\left(\frac{3}{5}\right)\cdots\left(\frac{3}{n}\right) \le \frac{9}{2}\cdot \left(\frac{3}{4}\right)^{n-3}.
+\]
+При $n \to \infty$ имаме $\frac{9}{2}\left(\frac{3}{4}\right)^{n-3} \to 0$, откъдето по теоремата за двата милиционера следва:
+\[
+\lim_{n\to\infty} \frac{3^n}{n!} = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 5 (втора)}
+Да се намери границата
+\[
+\lim_{n\to\infty} \frac{4^n + n^2\cdot 2^n - 1}{n^4 + (n!)^2}.
+\]
+\end{problembox}
+\begin{solution}
+Изнасяме $4^n$ в числителя и $(n!)^2$ в знаменателя:
+\[
+\lim_{n\to\infty} \frac{4^n + n^2\cdot 2^n - 1}{n^4 + (n!)^2}
+= \lim_{n\to\infty} \frac{4^n \left(1 + \frac{n^2}{2^n} - \frac{1}{4^n}\right)}{(n!)^2 \left(\frac{n^4}{(n!)^2} + 1\right)}.
+\]
+Тъй като $\frac{n^2}{2^n} \to 0$, $\frac{1}{4^n} \to 0$ и $\frac{n^4}{(n!)^2} \to 0$ при $n \to \infty$, границата се свежда до:
+\[
+\lim_{n\to\infty} \frac{4^n}{(n!)^2} = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 6}
+Да се намери границата
+\[
+\lim_{n\to\infty} \frac{n^6 \cdot \ln(5n^3)}{5^n + \arccos\left(\frac{1}{n!}\right)}.
+\]
+\end{problembox}
+\begin{solution}
+Изнасяме $5^n$ в знаменателя:
+\[
+\lim_{n\to\infty} \frac{n^6 \cdot \ln(5n^3)}{5^n + \arccos\left(\frac{1}{n!}\right)}
+= \lim_{n\to\infty} \frac{n^6 \cdot \ln(5n^3)}{5^n \left(1 + \frac{\arccos\left(\frac{1}{n!}\right)}{5^n}\right)}
+= \lim_{n\to\infty} \frac{n^6 \cdot \ln(5n^3)}{5^n},
+\]
+тъй като $\arccos\left(\frac{1}{n!}\right)$ е ограничена и $\frac{\arccos(1/n!)}{5^n} \to 0$.
+
+При достатъчно големи $n$ е изпълнено $0 < \ln(5n^3) < n^6$, следователно:
+\[
+0 \le \frac{n^6 \cdot \ln(5n^3)}{5^n} \le \frac{n^6 \cdot n^6}{5^n} = \frac{n^{12}}{5^n}.
+\]
+Тъй като $\lim_{n\to\infty} \frac{n^{12}}{5^n} = 0$, по теоремата за двата милиционера получаваме:
+\[
+\lim_{n\to\infty} \frac{n^6 \cdot \ln(5n^3)}{5^n} = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 7}
+Да се намери границата
+\[
+\lim_{n\to\infty} n \left(\frac{n+1}{2n-1}\right)^n.
+\]
+\end{problembox}
+\begin{solution}
+Тъй като
+\[
+\lim_{n\to\infty} \frac{n+1}{2n-1} = \frac{1}{2} < \frac{3}{4},
+\]
+за достатъчно големи $n$ е изпълнено $\frac{n+1}{2n-1} < \frac{3}{4}$. Повдигаме на степен $n$ и умножаваме по $n$:
+\[
+\left(\frac{n+1}{2n-1}\right)^n < \left(\frac{3}{4}\right)^n \implies 0 < n\left(\frac{n+1}{2n-1}\right)^n < n\left(\frac{3}{4}\right)^n = \frac{n}{\left(\frac{4}{3}\right)^n}.
+\]
+Тъй като $\lim_{n\to\infty} \frac{n}{(4/3)^n} = 0$, по теоремата за двата милиционера следва:
+\[
+\lim_{n\to\infty} n \left(\frac{n+1}{2n-1}\right)^n = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 8}
+Да се намери границата
+\[
+\lim_{n\to\infty} n \left(\frac{n+1}{2n-1}\right)^n \cdot \cos\left(\frac{n^3 + 3}{n^7 + 3\ln^3 n}\right).
+\]
+\end{problembox}
+\begin{solution}
+От Задача 7 имаме $\lim_{n\to\infty} n \left(\frac{n+1}{2n-1}\right)^n = 0$, а редицата $\cos\left(\frac{n^3 + 3}{n^7 + 3\ln^3 n}\right)$ е ограничена (по абсолютна стойност $\le 1$). Като произведение на безкрайно малка и ограничена редица:
+\[
+\lim_{n\to\infty} \underbrace{n \left(\frac{n+1}{2n-1}\right)^n}_{\to 0} \cdot \underbrace{\cos\left(\frac{n^3 + 3}{n^7 + 3\ln^3 n}\right)}_{\text{огр.}} = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 9}
+Да се намери границата
+\[
+\lim_{n\to\infty} \sqrt[n]{5n^3 + 6n + 3}.
+\]
+\end{problembox}
+\begin{solution}
+За големи $n$ са изпълнени неравенствата:
+\[
+1 < \sqrt[n]{5n^3 + 6n + 3} < \sqrt[n]{5n^4}.
+\]
+Тъй като $\lim_{n\to\infty} \sqrt[n]{5n^4} = \lim_{n\to\infty} \sqrt[n]{5}\cdot (\sqrt[n]{n})^4 = 1 \cdot 1^4 = 1$, по теоремата за двата милиционера получаваме:
+\[
+\lim_{n\to\infty} \sqrt[n]{5n^3 + 6n + 3} = 1.
+\]
+\end{solution}
+
+\section*{За домашна работа}
+
+\begin{problembox}{Задача 1}
+Да се намери границата
+\[
+\lim_{n\to\infty} \frac{2^n + 3^n}{4^n}.
+\]
+\end{problembox}
+\begin{solution}
+\[
+\lim_{n\to\infty} \frac{2^n + 3^n}{4^n}
+= \lim_{n\to\infty} \frac{3^n}{4^n} \left(\left(\frac{2}{3}\right)^n + 1\right) = 0,
+\]
+тъй като $\left(\frac{3}{4}\right)^n \to 0$ и $\left(\frac{2}{3}\right)^n \to 0$ при $n \to \infty$.
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се намери границата
+\[
+\lim_{n\to\infty} \frac{\sqrt[n]{n} + 5^n}{n^5 + \sin(5n)}.
+\]
+\end{problembox}
+\begin{solution}
+Изнасяме $5^n$ в числителя и $n^5$ в знаменателя:
+\[
+\lim_{n\to\infty} \frac{\sqrt[n]{n} + 5^n}{n^5 + \sin(5n)}
+= \lim_{n\to\infty} \frac{5^n}{n^5} \left(\frac{\frac{\sqrt[n]{n}}{5^n} + 1}{1 + \frac{\sin(5n)}{n^5}}\right) = \infty,
+\]
+тъй като $\frac{\sqrt[n]{n}}{5^n} \to 0$, $\frac{\sin(5n)}{n^5} \to 0$ и $\frac{5^n}{n^5} \to \infty$ при $n \to \infty$.
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се намери границата
+\[
+\lim_{n\to\infty} \frac{3n! + 3n^2 + \arccos\left(\frac{1}{n}\right)}{5^n + 4n!}.
+\]
+\end{problembox}
+\begin{solution}
+Изнасяме $3n!$ в числителя и $4n!$ в знаменателя:
+\[
+\lim_{n\to\infty} \frac{3n! + 3n^2 + \arccos\left(\frac{1}{n}\right)}{5^n + 4n!}
+= \lim_{n\to\infty} \frac{3n!\left(1 + \frac{3n^2}{3n!} + \frac{\arccos\left(\frac{1}{n}\right)}{3n!}\right)}{4n!\left(\frac{5^n}{4n!} + 1\right)}
+= \frac{3}{4},
+\]
+тъй като $\frac{3n^2}{3n!} \to 0$, $\frac{\arccos(1/n)}{3n!} \to 0$ и $\frac{5^n}{4n!} \to 0$ при $n \to \infty$.
+\end{solution}
+
+\begin{problembox}{Задача 4}
+Да се намери границата
+\[
+\lim_{n\to\infty} \frac{n! - 2^n \cdot n^{100}}{100^n + \ln^{20}(n^{10} + 1)}.
+\]
+\end{problembox}
+\begin{solution}
+Изнасяме $n!$ в числителя и $100^n$ в знаменателя:
+\[
+\lim_{n\to\infty} \frac{n! - 2^n \cdot n^{100}}{100^n + \ln^{20}(n^{10} + 1)}
+= \lim_{n\to\infty} \frac{n! \left(1 - \frac{2^n \cdot n^{100}}{n!}\right)}{100^n \left(1 + \frac{\ln^{20}(n^{10} + 1)}{100^n}\right)} = \infty,
+\]
+тъй като $\frac{2^n \cdot n^{100}}{n!} \to 0$, $\frac{\ln^{20}(n^{10}+1)}{100^n} \to 0$ и $\frac{n!}{100^n} \to \infty$ при $n \to \infty$.
+\end{solution}
+
+\begin{problembox}{Задача 5}
+Да се намери границата
+\[
+\lim_{n\to\infty} \sqrt[n]{\frac{2n^2 - 5n + 3}{n^5 + 1}}.
+\]
+\end{problembox}
+\begin{solution}
+Преобразуваме израза под корена:
+\begin{align*}
+\lim_{n\to\infty} \sqrt[n]{\frac{2n^2 - 5n + 3}{n^5 + 1}}
+&= \lim_{n\to\infty} \sqrt[n]{\frac{n^2 \left(2 - \frac{5}{n} + \frac{3}{n^2}\right)}{n^5 \left(1 + \frac{1}{n^5}\right)}} \\
+&= \lim_{n\to\infty} \sqrt[n]{n^{-3}} \cdot \sqrt[n]{\frac{2 - \frac{5}{n} + \frac{3}{n^2}}{1 + \frac{1}{n^5}}} \\
+&= \lim_{n\to\infty} (\sqrt[n]{n})^{-3} \cdot \lim_{n\to\infty} \sqrt[n]{\frac{2 - \frac{5}{n} + \frac{3}{n^2}}{1 + \frac{1}{n^5}}}
+= 1^{-3} \cdot 1 = 1,
+\end{align*}
+тъй като $\lim_{n\to\infty} \sqrt[n]{n} = 1$ и $\lim_{n\to\infty} \frac{2 - \frac{5}{n} + \frac{3}{n^2}}{1 + \frac{1}{n^5}} = 2 > 0$, откъдето $n$-тият корен от този израз клони към $2^0 = 1$.
+\end{solution}

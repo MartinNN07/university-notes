@@ -1,0 +1,148 @@
+\section{Упражнение - 19 октомври 2026 г.}
+
+\begin{problembox}{Задача 1}
+Дадена е функцията $f : \mathbb{R} \to \mathbb{R}$, определена с
+\[
+f(x) = \cos\left(\frac{x^2}{x^2 + 1}\right).
+\]
+Да се намери максимален интервал, в който $f$ е обратима, и да се намери обратната функция $f^{-1}$.
+\end{problembox}
+
+\begin{solution}
+Нека разгледаме $f : [0; \infty) \to \mathbb{R}$. Показваме, че $f$ е инективна в $[0; \infty)$:
+
+Допускаме, че $f$ не е инективна, т.е. съществуват $x_1 \neq x_2 \in [0; \infty)$ такива, че $f(x_1) = f(x_2)$. Тогава
+\[
+\cos\left(\frac{x_1^2}{x_1^2 + 1}\right) = \cos\left(\frac{x_2^2}{x_2^2 + 1}\right).
+\]
+Тъй като $\frac{x_1^2}{x_1^2 + 1}, \frac{x_2^2}{x_2^2 + 1} \in [0, 1) \subseteq \left[0, \frac{\pi}{2}\right]$, а функцията $\cos$ е инекция в $[0, 1)$, следва, че
+\[
+\frac{x_1^2}{x_1^2 + 1} = \frac{x_2^2}{x_2^2 + 1}.
+\]
+Оттук получаваме:
+\begin{align*}
+x_1^2 x_2^2 + x_1^2 &= x_1^2 x_2^2 + x_2^2 \\
+x_1^2 &= x_2^2.
+\end{align*}
+Тъй като $x_1, x_2 \in [0; \infty)$, следва $x_1 = x_2$, което е противоречие. Следователно $f$ е инективна в $[0; \infty)$.
+
+Сега намираме обратната функция. Нека
+\[
+y = \cos\left(\frac{x^2}{x^2 + 1}\right), \quad \text{където } \frac{x^2}{x^2 + 1} \in [0, 1).
+\]
+Тогава:
+\begin{align*}
+\arccos(y) &= \frac{x^2}{x^2 + 1} \\
+x^2\bigl(\arccos(y) - 1\bigr) &= -\arccos(y).
+\end{align*}
+При $\arccos y - 1 \neq 0$ (т.е. $\arccos y \neq 1$, $y \neq \cos 1$) и $x \in [0, \infty)$ получаваме
+\[
+x = \sqrt{\frac{\arccos(y)}{1 - \arccos(y)}}.
+\]
+За да е дефиниран коренът, трябва
+\[
+\frac{\arccos y}{1 - \arccos y} \ge 0.
+\]
+
+От метода на интервалите следва $\arccos y \in [0, 1)$, откъдето $y \in (\cos 1; 1]$.
+
+Следователно обратната функция е
+\[
+f^{-1} : (\cos 1; 1] \to [0, \infty), \qquad f^{-1}(y) = \sqrt{\frac{\arccos(y)}{1 - \arccos(y)}}, \quad y \in (\cos 1; 1].
+\]
+\end{solution}
+
+\section*{Числови редици}
+
+Числовата редица е изображение $a : \mathbb{N} \to \mathbb{R}$, със стойности
+\[
+a(1), a(2), \dots, a(n), \dots \qquad \text{или} \qquad a_1, a_2, \dots, a_n, \dots
+\]
+Използвани означения: $\{a_n\}_{n=1}^{\infty}$, $\{a_n\}_{n \ge 1}$, $(a_n)_{n=1}^{\infty}$, $(a_n)_{n \ge 1}$.
+
+\begin{definition}{Граница на числова редица}{def:sequence-limit}
+Казваме, че редицата $(a_n)_{n=1}^{\infty} \subseteq \mathbb{R}$ има граница $a \in \mathbb{R}$, ако
+\[
+\forall \varepsilon > 0 \ \exists n_0 \in \mathbb{N} \ \forall n \ge n_0 : |a_n - a| < \varepsilon.
+\]
+\end{definition}
+
+Забелязваме, че
+\[
+|a_n - a| < \varepsilon \iff -\varepsilon < a_n - a < \varepsilon \iff a - \varepsilon < a_n < a + \varepsilon \iff a_n \in (a - \varepsilon; a + \varepsilon),
+\]
+където $(a - \varepsilon; a + \varepsilon)$ се нарича \emph{околност на $a$}. Записваме
+\[
+\lim_{n \to \infty} a_n = a \qquad \text{или} \qquad a_n \xrightarrow[n \to \infty]{} a.
+\]
+Ако $(a_n)_{n=1}^{\infty}$ има граница, то тя се нарича \emph{сходяща}.
+
+\textbf{Пример:} Редицата $a_n = (-1)^n$ не е сходяща. Тя има две точки на сгъстяване ($-1$ и $1$).
+
+\begin{definition}{Точка на сгъстяване}{def:accumulation-point}
+Казваме, че $a \in \mathbb{R}$ е точка на сгъстяване на редицата $(a_n)_{n=1}^{\infty}$, ако за $\forall \varepsilon > 0$ множеството
+\[
+\{n : a_n \in (a - \varepsilon; a + \varepsilon)\}
+\]
+е безкрайно.
+\end{definition}
+
+\begin{problembox}{Задача 2}
+Дайте пример за редица с три точки на сгъстяване.
+\end{problembox}
+
+\begin{solution}
+Подходящ пример е редицата с общ член
+\[
+a_n \equiv n \pmod{3} \quad (a_n \in \{0, 1, 2\}).
+\]
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Докажете по дефиниция, че $\lim_{n \to \infty} \frac{1}{n} = 0$.
+\end{problembox}
+
+\begin{solution}
+Искаме да покажем, че $\forall \varepsilon > 0 \ \exists n_0 \in \mathbb{N} \ \forall n \ge n_0 : |a_n - 0| < \varepsilon$, т.е. $\frac{1}{n} < \varepsilon$.
+
+Нека $\varepsilon > 0$ е произволно. Търсим $n_0 \in \mathbb{N}$, т.ч.
+\[
+\frac{1}{n} < \varepsilon \ \text{за } \forall n \ge n_0 \iff n > \frac{1}{\varepsilon}.
+\]
+Избираме $n_0 = \left[\frac{1}{\varepsilon}\right] + 1$. Тогава $\frac{1}{n} < \varepsilon$ за $\forall n \ge n_0$.
+\end{solution}
+
+\subsection*{Свойства}
+
+\begin{theorem}{Преход към граница в неравенство}{thm:limit-inequality}
+Нека $a_n \le b_n$ за $\forall n \in \mathbb{N}$ и съществуват границите $a = \lim_{n \to \infty} a_n$ и $b = \lim_{n \to \infty} b_n$. Тогава $a \le b$.
+\end{theorem}
+
+Забележка: От строгото неравенство $a_n < b_n$ \emph{не} следва $a < b$. Например, нека $a_n = \frac{1}{n + 1}$ и $b_n = \frac{1}{n}$. Имаме $a_n < b_n$ за $\forall n \in \mathbb{N}$, но
+\[
+a = \lim_{n \to \infty} a_n = 0, \qquad b = \lim_{n \to \infty} b_n = 0, \qquad \text{т.е. } a = b.
+\]
+
+\begin{lemma}{Лема за двамата полицаи}{lem:squeeze}
+Нека $a_n \le b_n \le c_n$ за $\forall n \in \mathbb{N}$ и $\lim_{n \to \infty} a_n = L$, $\lim_{n \to \infty} c_n = L$. Тогава $\lim_{n \to \infty} b_n = L$.
+\end{lemma}
+
+\begin{theorem}{Произведение на ограничена и безкрайно малка редица}{thm:bounded-times-zero}
+Ако редицата $(a_n)_{n=1}^{\infty}$ е ограничена, т.е. $\exists M > 0, \ \forall n \in \mathbb{N} : |a_n| \le M$, а редицата $(b_n)_{n=1}^{\infty}$ удовлетворява $\lim_{n \to \infty} b_n = 0$, то
+\[
+\lim_{n \to \infty} (a_n b_n) = 0.
+\]
+\end{theorem}
+
+\begin{theorem}{Аритметични действия с граници}{thm:limit-arithmetic}
+Нека $\lim_{n \to \infty} a_n = a$ и $\lim_{n \to \infty} b_n = b$. Тогава:
+\begin{enumerate}
+    \item $\lim_{n \to \infty} (a_n \pm b_n) = a \pm b$;
+    \item $\lim_{n \to \infty} (a_n \cdot b_n) = a \cdot b$;
+    \item $\lim_{n \to \infty} \left(\dfrac{a_n}{b_n}\right) = \dfrac{a}{b}$, при $b \neq 0$ и $b_n \neq 0$ за $\forall n \in \mathbb{N}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}{Запазване на знака}{cor:sign-preservation}
+Ако $\lim_{n \to \infty} b_n = b > 0$, то $\exists n_0 \in \mathbb{N}, \ \forall n \ge n_0 : b_n > 0$.
+\end{corollary}

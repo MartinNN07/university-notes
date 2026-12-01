@@ -1,0 +1,200 @@
+\section{Упражнение - 23 ноември 2026 г.}
+
+\begin{problembox}{Задача 1}
+Да се намери $f'(x)$, ако
+\[
+f(x) = \left[ \arcsin \left( \frac{1-x^2}{1+x^2} \right) \right]^5.
+\]
+\end{problembox}
+
+\begin{solution}
+За $x \neq 0$ имаме $\left|\frac{1-x^2}{1+x^2}\right| < 1$, следователно функцията е диференцируема и получаваме:
+\begin{align*}
+f'(x) &= 5 \cdot \arcsin^4 \left( \frac{1-x^2}{1+x^2} \right) \cdot \left[ \arcsin \left( \frac{1-x^2}{1+x^2} \right) \right]' \\
+&= 5 \cdot \arcsin^4 \left( \frac{1-x^2}{1+x^2} \right) \cdot \frac{1}{\sqrt{1 - \left(\frac{1-x^2}{1+x^2}\right)^2}} \cdot \left( \frac{1-x^2}{1+x^2} \right)' \\
+&= 5 \cdot \arcsin^4 \left( \frac{1-x^2}{1+x^2} \right) \cdot \frac{1}{\sqrt{1 - \left(\frac{1-x^2}{1+x^2}\right)^2}} \cdot \frac{-2x(1+x^2) - 2x(1-x^2)}{(1+x^2)^2} \\
+&= 5 \cdot \arcsin^4 \left( \frac{1-x^2}{1+x^2} \right) \cdot \frac{1}{\sqrt{1 - \left(\frac{1-x^2}{1+x^2}\right)^2}} \cdot \frac{-4x}{(1+x^2)^2}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се намери $f'(x)$, ако
+\[
+f(x) = x^{\sin x} + (\sin x)^x.
+\]
+\end{problembox}
+
+\begin{solution}
+Записваме функцията във вида (за $x > 0$ и $\sin x > 0$):
+\[
+f(x) = e^{\ln(x) \cdot \sin x} + e^{\ln(\sin x) \cdot x}.
+\]
+Диференцираме:
+\begin{align*}
+f'(x) &= (\ln(x) \cdot \sin x)' \cdot e^{\ln(x) \cdot \sin x} + (\ln(\sin x) \cdot x)' \cdot e^{\ln(\sin x) \cdot x} \\
+&= \left( \ln(x) \cdot \cos x + \frac{\sin x}{x} \right) \cdot x^{\sin x} + \left( \ln(\sin x) + \frac{x \cdot \cos x}{\sin x} \right) \cdot (\sin x)^x.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се намери $f'(x)$, ако
+\[
+f(x) = \frac{(x+1)^7 \sqrt[11]{x^2-1} \cdot \sqrt[6]{x^5+1}}{\sqrt[5]{(x^2-2)^4}}.
+\]
+\end{problembox}
+
+\begin{solution}
+Използваме логаритмично диференциране. Нека
+\[
+g(x) := \ln |f(x)| = 7 \ln |x+1| + \frac{1}{11} \ln |x^2-1| + \frac{1}{6} \ln |x^5+1| - \frac{4}{5} \ln |x^2-2|.
+\]
+Тогава
+\[
+g'(x) = \frac{f'(x)}{f(x)} = \frac{7}{x+1} + \frac{2x}{11(x^2-1)} + \frac{5x^4}{6(x^5+1)} - \frac{4 \cdot 2x}{5(x^2-2)}.
+\]
+Следователно:
+\[
+f'(x) = g'(x) \cdot f(x) = \left[ \frac{7}{x+1} + \frac{2x}{11(x^2-1)} + \frac{5x^4}{6(x^5+1)} - \frac{8x}{5(x^2-2)} \right] \cdot \frac{(x+1)^7 \sqrt[11]{x^2-1} \cdot \sqrt[6]{x^5+1}}{\sqrt[5]{(x^2-2)^4}}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 4}
+Да се намери $f'(x)$, ако
+\[
+f(x) = x e^x \ln(x).
+\]
+\end{problembox}
+
+\begin{solution}
+\begin{align*}
+f'(x) &= (x e^x)' \cdot \ln(x) + x \cdot e^x \cdot \frac{1}{x} \\
+&= (x \cdot e^x + e^x) \cdot \ln(x) + e^x \\
+&= e^x \left[ (x+1)\ln(x) + 1 \right] \\
+&= \underbrace{x e^x \ln(x)}_{= f(x)} + e^x \cdot \ln(x) + e^x \\
+&= f(x) + e^x \cdot \ln(x) + e^x.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 5}
+Да се намери $f^{(n)}(x)$, ако $f(x) = \ln(x)$ ($x > 0$).
+\end{problembox}
+
+\begin{solution}
+Пресмятаме първите няколко производни:
+\begin{align*}
+f'(x) &= x^{-1}, \\
+f''(x) &= (-1) \cdot x^{-2}, \\
+f'''(x) &= (-1)(-2) \cdot x^{-3}.
+\end{align*}
+
+\textbf{Хипотеза:}
+\[
+f^{(n)}(x) = (-1)(-2)\cdots(-(n-1)) x^{-n} = (-1)^{n-1} (n-1)! \cdot x^{-n}.
+\]
+
+Ще докажем формулата с индукция по $n \in \mathbb{N}$.
+
+\textbf{База ($n=1$):}
+\[
+f'(x) = x^{-1} = (-1)^{1-1} (1-1)! \cdot x^{-1}. \quad \checkmark
+\]
+
+\textbf{И.П.:} Нека за някое $n \ge 1$ е вярно, че
+\[
+f^{(n)}(x) = (-1)^{n-1} (n-1)! \cdot x^{-n} \quad \text{за всяко } x > 0.
+\]
+
+\textbf{И.С.:}
+\begin{align*}
+f^{(n+1)}(x) &= \left( f^{(n)}(x) \right)' \stackrel{\text{И.П.}}{=} \left( (-1)^{n-1} (n-1)! \cdot x^{-n} \right)' \\
+&= (-1)^{n-1} (n-1)! \cdot (-n) \cdot x^{-n-1} = (-1)^n \cdot n! \cdot x^{-(n+1)}.
+\end{align*}
+Следователно твърдението е вярно за $n+1$, откъдето е вярно за всяко $n \in \mathbb{N}$.
+\end{solution}
+
+\begin{problembox}{Задача 6}
+Да се намери $f^{(n)}(x)$, ако
+\[
+f(x) = \frac{2x+3}{x^2 - 5x + 6}.
+\]
+\end{problembox}
+
+\begin{solution}
+Разлагаме функцията на елементарни дроби:
+\[
+f(x) = \frac{2x+3}{x^2 - 5x + 6} = \frac{2x+3}{(x-3)(x-2)} = \frac{A}{x-2} + \frac{B}{x-3}
+\]
+\[
+\iff 2x+3 = A(x-3) + B(x-2). \quad \text{Това е вярно } \forall x \in \mathbb{R} \setminus \{2, 3\}.
+\]
+Нека
+\[
+\underbrace{2x+3 - A(x-3) - B(x-2)}_{P(x)} = 0.
+\]
+Имаме $P(x) = 0$ за $\forall x \in \mathbb{R} \setminus \{2, 3\}$, т.е. $P(x)$ се нулира за безкраен брой числа, следователно $P(x)$ трябва да е нулевият полином. Оттук $P(x)$ ще се нулира и за $x=2$, и за $x=3$, т.е. $P(x) = 0$ за $\forall x \in \mathbb{R}$.
+
+От $2x+3 = A(x-3) + B(x-2)$ получаваме:
+\begin{align*}
+\text{За } x=2: \quad 2 \cdot 2 + 3 &= A(2-3) + B(2-2) \implies A = -7, \\
+\text{За } x=3: \quad 2 \cdot 3 + 3 &= A(3-3) + B(3-2) \implies B = 9.
+\end{align*}
+Следователно:
+\[
+f(x) = \frac{2x+3}{x^2 - 5x + 6} = -\frac{7}{x-2} + \frac{9}{x-3}.
+\]
+
+Нека $g(x) = \frac{1}{x+a} = (x+a)^{-1}$. Тогава:
+\begin{align*}
+g'(x) &= (-1)(x+a)^{-2}, \\
+g''(x) &= (-1)(-2)(x+a)^{-3}.
+\end{align*}
+По индукция лесно се доказва, че
+\[
+g^{(n)}(x) = (-1)\cdots(-n)(x+a)^{-(n+1)} = (-1)^n \cdot n! \cdot (x+a)^{-(n+1)} = \frac{(-1)^n n!}{(x+a)^{n+1}}.
+\]
+Тогава:
+\[
+f^{(n)}(x) = (-1)^n \cdot n! \left( -\frac{7}{(x-2)^{n+1}} + \frac{9}{(x-3)^{n+1}} \right).
+\]
+\end{solution}
+
+\begin{problembox}{Задача 7}
+Да се намери $f^{(n)}(x)$, ако $f(x) = x \cdot e^{-x}$.
+\end{problembox}
+
+\begin{solution}
+Ще намерим по-обща зависимост. Нека $f, g : \Delta \to \mathbb{R}$, където $\Delta$ е отворен интервал. Нека $x \in \Delta$ и $f, g$ са $n$-пъти диференцируеми в т.~$x$. Ще докажем, че
+\[
+(f \cdot g)^{(n)}(x) = \sum_{k=0}^{n} \binom{n}{k} f^{(n-k)}(x) \cdot g^{(k)}(x) \quad \text{--- формула на Лайбниц.}
+\]
+За $n=1$:
+\[
+(f \cdot g)^{(1)}(x) = \sum_{k=0}^{1} \binom{1}{k} \cdot f^{(1-k)}(x) \cdot g^{(k)}(x) = \binom{1}{0} \cdot f'(x) \cdot g(x) + \binom{1}{1} \cdot f(x) \cdot g'(x) = f'(x) \cdot g(x) + f(x) \cdot g'(x). \quad \checkmark
+\]
+(И.С. се доказва в лекции).
+
+Сега полагаме $h(x) = x \cdot e^{-x}$, с $f(x) = x$ и $g(x) = e^{-x}$. Прилагаме формулата на Лайбниц (за $n \ge 2$, като за $n=1$ остават само първите два члена):
+\begin{align*}
+h^{(n)}(x) &= \sum_{k=0}^{n} \binom{n}{k} \cdot (x)^{(k)} \cdot (e^{-x})^{(n-k)} \\
+&= \binom{n}{0} \cdot x \cdot (e^{-x})^{(n)} + \binom{n}{1} \cdot \overbrace{(x)'}^{=1} \cdot (e^{-x})^{(n-1)} + \binom{n}{2} \cdot \overbrace{(x)''}^{=0} \cdot (e^{-x})^{(n-2)} + \dots \\
+&= x \cdot (e^{-x})^{(n)} + n (e^{-x})^{(n-1)}.
+\end{align*}
+Ще разгледаме $g(x) = e^{-x}$:
+\begin{align*}
+g'(x) &= -e^{-x}, \\
+g''(x) &= e^{-x}, \\
+&\vdots \\
+g^{(n)}(x) &= (-1)^n \cdot e^{-x} \quad \text{--- лесно се доказва по индукция.}
+\end{align*}
+Следователно:
+\[
+h^{(n)}(x) = x \cdot (e^{-x})^{(n)} + n \cdot (e^{-x})^{(n-1)} = x \cdot (-1)^n \cdot e^{-x} + n \cdot (-1)^{n-1} \cdot e^{-x}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача за домашно 1}
+Да се намери $f^{(n)}(x)$, ако
+\[
+f(x) = (x^2 + 1) \cdot \sin x.
+\]
+\end{problembox}

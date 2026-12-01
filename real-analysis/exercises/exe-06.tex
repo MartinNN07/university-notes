@@ -1,0 +1,341 @@
+\section{Упражнение - 27 октомври 2026 г.}
+
+\begin{definition}{Монотонно растяща редица}{def:monotone_inc}
+Редицата $(a_n)_{n \in \mathbb{N}}$ е монотонно растяща, ако
+\[
+a_{n+1} \ge a_n \quad \forall n \in \mathbb{N}.
+\]
+\end{definition}
+
+\begin{theorem}{Сходимост на монотонни редици}{thm:monotone_conv}
+Ако редицата $(a_n)_{n \in \mathbb{N}}$ е монотонно растяща и ограничена отгоре, то тя е сходяща. Нейната граница е
+\[
+l = \sup \{ a_n \mid n \in \mathbb{N} \}.
+\]
+\textit{(Аналогично твърдение е вярно и за монотонно намаляваща и ограничена отдолу редица.)}
+\end{theorem}
+
+\begin{problembox}{Задача 1}
+Дадена е редицата
+\[
+a_n = 1 + \frac{1}{2^2} + \frac{1}{3^2} + \dots + \frac{1}{n^2}.
+\]
+Да се докаже, че $(a_n)_{n \in \mathbb{N}}$ е сходяща.
+\end{problembox}
+
+\begin{solution}
+Пресмятаме разликата на два съседни члена:
+\[
+a_{n+1} - a_n = \sum_{i=1}^{n+1} \frac{1}{i^2} - \sum_{i=1}^{n} \frac{1}{i^2} = \frac{1}{(n+1)^2} > 0, \quad \forall n \in \mathbb{N}.
+\]
+Следователно $a_{n+1} > a_n$, т.е.\ $(a_n)_{n \in \mathbb{N}}$ е строго растяща.
+
+За $n \ge 2$ имаме $2^2 = 2 \cdot 2 > 1 \cdot 2$, $3^2 = 3 \cdot 3 > 2 \cdot 3$ и изобщо $n^2 > n(n-1)$, откъдето
+\[
+\frac{1}{n^2} < \frac{1}{n(n-1)}.
+\]
+Следователно за $\forall n \in \mathbb{N}$:
+\begin{align*}
+a_n &= 1 + \frac{1}{2^2} + \frac{1}{3^2} + \dots + \frac{1}{n^2} \\
+    &\le 1 + \frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \dots + \frac{1}{(n-1)n} \\
+    &= 1 + \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \dots + \left(\frac{1}{n-1} - \frac{1}{n}\right) \\
+    &= 2 - \frac{1}{n} < 2.
+\end{align*}
+И така $a_n < 2$ за $\forall n \in \mathbb{N}$. Редицата $(a_n)_{n \in \mathbb{N}}$ е растяща и ограничена отгоре, следователно е сходяща.
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Дадена е редицата
+\[
+a_n = \frac{n!}{(2n+1)!!}.
+\]
+Да се докаже, че $(a_n)_{n \in \mathbb{N}}$ е сходяща и да се намери границата ѝ.
+\end{problembox}
+
+\begin{solution}
+Разглеждаме отношението $\frac{a_{n+1}}{a_n}$:
+\[
+\frac{a_{n+1}}{a_n} = \frac{(n+1)!}{(2(n+1)+1)!!} \cdot \frac{(2n+1)!!}{n!} = (n+1) \cdot \frac{(2n+1)!!}{(2n+3)!!} = \frac{n+1}{2n+3} \le 1, \quad \forall n \in \mathbb{N}.
+\]
+Тъй като $a_n > 0$ за $\forall n \in \mathbb{N}$, получаваме $a_{n+1} \le a_n$ за $\forall n \in \mathbb{N}$, т.е.\ $(a_n)_{n \in \mathbb{N}}$ е намаляваща и ограничена отдолу от $0$. Следователно $(a_n)_{n \in \mathbb{N}}$ е сходяща.
+
+Нека $\lim_{n \to \infty} a_n = l$. От равенството
+\[
+a_{n+1} = \frac{n+1}{2n+3} \cdot a_n
+\]
+при граничен преход $n \to \infty$ получаваме
+\[
+\lim_{n \to \infty} a_{n+1} = \lim_{n \to \infty} \frac{n+1}{2n+3} \cdot a_n \implies l = \frac{1}{2} l \implies l = 0.
+\]
+\textit{(Аналогично: ако $l \ne 0$, то $\lim_{n \to \infty} \frac{a_{n+1}}{a_n} = \frac{l}{l} = 1$, докато $\lim_{n \to \infty} \frac{n+1}{2n+3} = \frac{1}{2}$, откъдето $1 = \frac{1}{2}$ --- противоречие, следователно $l = 0$.)}
+
+Окончателно: $\lim_{n \to \infty} a_n = 0$.
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Дадена е редицата
+\[
+a_n = \left(1 + \frac{1}{n}\right)^{n+1}.
+\]
+Да се докаже, че $(a_n)_{n \in \mathbb{N}}$ е сходяща.
+\end{problembox}
+
+\begin{solution}
+Разглеждаме отношението $\frac{a_n}{a_{n+1}}$:
+\begin{align*}
+\frac{a_n}{a_{n+1}} &= \frac{\left(1 + \frac{1}{n}\right)^{n+1}}{\left(1 + \frac{1}{n+1}\right)^{n+2}} = \frac{\left(\frac{n+1}{n}\right)^{n+1}}{\left(\frac{n+2}{n+1}\right)^{n+1} \cdot \left(\frac{n+2}{n+1}\right)} \\
+&= \left(\frac{(n+1)^2}{n(n+2)}\right)^{n+1} \cdot \frac{n+1}{n+2} = \left(\frac{n^2+2n+1}{n^2+2n}\right)^{n+1} \cdot \frac{n+1}{n+2} \\
+&= \left(1 + \frac{1}{n^2+2n}\right)^{n+1} \cdot \frac{n+1}{n+2}.
+\end{align*}
+Прилагаме неравенството на Бернули:
+\begin{align*}
+\left(1 + \frac{1}{n^2+2n}\right)^{n+1} \cdot \frac{n+1}{n+2} &\ge \left(1 + \frac{n+1}{n^2+2n}\right) \cdot \frac{n+1}{n+2} \\
+&= \frac{n^2+3n+1}{n^2+2n} \cdot \frac{n+1}{n+2} = \frac{n^3 + 4n^2 + 4n + 1}{n^3 + 4n^2 + 4n} > 1.
+\end{align*}
+Следователно $a_{n+1} < a_n$, т.е.\ $(a_n)_{n \in \mathbb{N}}$ е намаляваща, а тъй като $a_n > 0$ за $\forall n \in \mathbb{N}$, тя е сходяща (с граница $e$):
+\[
+\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^{n+1} = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n \cdot \left(1 + \frac{1}{n}\right) = e.
+\]
+\end{solution}
+
+\begin{corollary}{Оценки за $e$ и основни граници}{cor:e_limits}
+За всяко $n \in \mathbb{N}$ е в сила
+\[
+\left(1 + \frac{1}{n}\right)^n \le e \le \left(1 + \frac{1}{n}\right)^{n+1}.
+\]
+Оттук за $n \ge 2$ имаме $\left(1 + \frac{1}{n}\right)^n \le e$ и $e \le \left(1 + \frac{1}{n-1}\right)^n$, т.е.
+\[
+1 + \frac{1}{n} \le \sqrt[n]{e} \le 1 + \frac{1}{n-1} \implies \frac{1}{n} \le \sqrt[n]{e} - 1 \le \frac{1}{n-1} \implies 1 \le n(\sqrt[n]{e} - 1) \le \frac{n}{n-1}.
+\]
+При $n \to \infty$ получаваме
+\[
+\lim_{n \to \infty} n(\sqrt[n]{e} - 1) = 1, \qquad \lim_{n \to \infty} n(\sqrt[n]{a} - 1) = \ln a \quad (a > 0).
+\]
+Основни граници, свързани с числото $e$:
+\begin{align*}
+\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n &= e, &
+\lim_{n \to \infty} \left(1 + \frac{x}{n}\right)^n &= e^x \quad (x \in \mathbb{R}), \\
+\lim_{n \to \infty} \left(1 + \frac{x_n}{n}\right)^n &= e^{\lim_{n \to \infty} x_n}, &
+\lim_{n \to \infty} \left(1 + \frac{1}{p_n}\right)^{p_n} &= e \quad \text{при } \lim_{n \to \infty} p_n = \infty,
+\end{align*}
+и при $\lim_{n \to \infty} q_n = \infty$ и крайна граница $\lim_{n \to \infty} p_n$:
+\[
+\lim_{n \to \infty} \left(1 + \frac{p_n}{q_n}\right)^{q_n} = e^{\lim_{n \to \infty} p_n}.
+\]
+\end{corollary}
+
+\begin{problembox}{Задача 5}
+Да се пресметне границата $\displaystyle \lim_{n \to \infty} \left(1 - \frac{1}{n}\right)^n$.
+\end{problembox}
+
+\begin{solution}
+\begin{align*}
+\lim_{n \to \infty} \left(1 - \frac{1}{n}\right)^n &= \lim_{n \to \infty} \left(\frac{n-1}{n}\right)^n = \lim_{n \to \infty} \left(\frac{1}{\frac{n}{n-1}}\right)^n \\
+&= \lim_{n \to \infty} \left(\frac{1}{1 + \frac{1}{n-1}}\right)^n = \lim_{n \to \infty} \frac{1}{\left(1 + \frac{1}{n-1}\right)^{n-1} \cdot \left(1 + \frac{1}{n-1}\right)} = \frac{1}{e} = e^{-1}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 6}
+Да се пресметне границата $\displaystyle \lim_{n \to \infty} \left(\frac{n^2 - 1}{n^2 - 2n - 3}\right)^n$.
+\end{problembox}
+
+\begin{solution}
+Имаме неопределеност от вида $[1^\infty]$:
+\begin{align*}
+\lim_{n \to \infty} \left(\frac{n^2 - 1}{n^2 - 2n - 3}\right)^n &= \lim_{n \to \infty} \left(\frac{(n+1)(n-1)}{(n+1)(n-3)}\right)^n = \lim_{n \to \infty} \left(\frac{n-1}{n-3}\right)^n \\
+&= \lim_{n \to \infty} \left(\frac{n-3+2}{n-3}\right)^n = \lim_{n \to \infty} \left(1 + \frac{2}{n-3}\right)^n \\
+&= \lim_{n \to \infty} \left(1 + \frac{\frac{2n}{n-3}}{n}\right)^n = e^{\lim_{n \to \infty} \frac{2n}{n-3}} = e^2.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 7}
+Да се пресметне границата $\displaystyle \lim_{n \to \infty} \left(\frac{2n^2 + n - 1}{2n^2 + 6n}\right)^n$.
+\end{problembox}
+
+\begin{solution}
+\begin{align*}
+\lim_{n \to \infty} \left(\frac{2n^2 + n - 1}{2n^2 + 6n}\right)^n &= \lim_{n \to \infty} \left(1 + \frac{2n^2 + n - 1}{2n^2 + 6n} - 1\right)^n \\
+&= \lim_{n \to \infty} \left(1 - \frac{1 + 5n}{2n^2 + 6n}\right)^n \\
+&= \lim_{n \to \infty} \left(1 + \frac{\frac{-5n^2 - n}{2n^2 + 6n}}{n}\right)^n = e^{\lim_{n \to \infty} \frac{-5n^2 - n}{2n^2 + 6n}} = e^{-\frac{5}{2}}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 8}
+Да се пресметне границата $\displaystyle \lim_{n \to \infty} \left(\frac{n^2 + 2n\sqrt{n} + 3\sqrt{n} + 1}{n^2 + 2n\sqrt{n} - \sqrt{n} + 5}\right)^{\sqrt{n^3 + \sin(n)}}$.
+\end{problembox}
+
+\begin{solution}
+\begin{align*}
+\lim_{n \to \infty} \left(\frac{n^2 + 2n\sqrt{n} + 3\sqrt{n} + 1}{n^2 + 2n\sqrt{n} - \sqrt{n} + 5}\right)^{\sqrt{n^3 + \sin(n)}} &= \lim_{n \to \infty} \left(1 + \frac{n^2 + 2n\sqrt{n} + 3\sqrt{n} + 1}{n^2 + 2n\sqrt{n} - \sqrt{n} + 5} - 1\right)^{\sqrt{n^3 + \sin(n)}} \\
+&= \lim_{n \to \infty} \left(1 + \frac{4\sqrt{n} - 4}{n^2 + 2n\sqrt{n} - \sqrt{n} + 5}\right)^{\sqrt{n^3 + \sin(n)}} \\
+&= \lim_{n \to \infty} \left(1 + \frac{\frac{4\sqrt{n} - 4}{n^2 + 2n\sqrt{n} - \sqrt{n} + 5} \cdot \sqrt{n^3 + \sin(n)}}{\sqrt{n^3 + \sin(n)}}\right)^{\sqrt{n^3 + \sin(n)}}.
+\end{align*}
+Забелязваме, че
+\[
+\lim_{n \to \infty} \sqrt{n^3 + \sin(n)} = \lim_{n \to \infty} n^{\frac{3}{2}} \sqrt{1 + \frac{\sin(n)}{n^3}} = \infty,
+\]
+тъй като $\frac{\sin(n)}{n^3} \to 0$. Следователно търсената граница е равна на $e^L$, където
+\[
+L = \lim_{n \to \infty} \frac{(4\sqrt{n} - 4)\sqrt{n^3 + \sin(n)}}{n^2 + 2n\sqrt{n} - \sqrt{n} + 5} = \lim_{n \to \infty} \frac{n^2 \left(4 - \frac{4}{\sqrt{n}}\right)\sqrt{1 + \frac{\sin(n)}{n^3}}}{n^2 \left(1 + \frac{2}{\sqrt{n}} - \frac{1}{n\sqrt{n}} + \frac{5}{n^2}\right)} = 4.
+\]
+Следователно границата е $e^4$.
+\end{solution}
+
+\begin{problembox}{Задача 9}
+Да се пресметне границата $\displaystyle \lim_{n \to \infty} \left(\frac{n^3 + n^2 + 3n + 1}{n^3 + n^2 + 2n + 1}\right)^{\frac{n^2}{1 - n}}$.
+\end{problembox}
+
+\begin{solution}
+Имаме $\lim_{n \to \infty} \frac{n^2}{1-n} = -\infty$. Преобразуваме:
+\begin{align*}
+\lim_{n \to \infty} \left(\frac{n^3 + n^2 + 3n + 1}{n^3 + n^2 + 2n + 1}\right)^{\frac{n^2}{1-n}} &= \lim_{n \to \infty} \left[\left(\frac{n^3 + n^2 + 2n + 1}{n^3 + n^2 + 3n + 1}\right)^{-1}\right]^{\frac{n^2}{1-n}} \\
+&= \lim_{n \to \infty} \left(\frac{n^3 + n^2 + 2n + 1}{n^3 + n^2 + 3n + 1}\right)^{\frac{n^2}{n-1}} \\
+&= \lim_{n \to \infty} \left(1 + \frac{n^3 + n^2 + 2n + 1}{n^3 + n^2 + 3n + 1} - 1\right)^{\frac{n^2}{n-1}} \\
+&= \lim_{n \to \infty} \left(1 + \frac{-n}{n^3 + n^2 + 3n + 1}\right)^{\frac{n^2}{n-1}} \\
+&= \lim_{n \to \infty} \left(1 + \frac{\frac{(-n) \cdot n^2}{(n^3 + n^2 + 3n + 1)(n-1)}}{\frac{n^2}{n-1}}\right)^{\frac{n^2}{n-1}} = \lim_{n \to \infty} \left(1 + \frac{p_n}{q_n}\right)^{q_n},
+\end{align*}
+където
+\[
+p_n = -\frac{n^3}{(n^3 + n^2 + 3n + 1)(n-1)}, \qquad q_n = \frac{n^2}{n-1}.
+\]
+Намираме границите им:
+\[
+\lim_{n \to \infty} p_n = \lim_{n \to \infty} \left(-\frac{n^3}{n^4 \left(1 + \frac{1}{n} + \frac{3}{n^2} + \frac{1}{n^3}\right)\left(1 - \frac{1}{n}\right)}\right) = 0, \qquad \lim_{n \to \infty} q_n = \lim_{n \to \infty} \frac{n^2}{n-1} = \infty.
+\]
+Следователно
+\[
+\lim_{n \to \infty} \left(1 + \frac{p_n}{q_n}\right)^{q_n} = e^{\lim_{n \to \infty} p_n} = e^0 = 1.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 10}
+Да се пресметне границата $\displaystyle \lim_{n \to \infty} \left(\frac{n^2 - 2}{n^2 - 2n - 3}\right)^{\frac{n^3 + \sin(n!)}{\sqrt[n]{n} + n^2}}$.
+\end{problembox}
+
+\begin{solution}
+Означаваме $q_n = \frac{n^3 + \sin(n!)}{n^2 + \sqrt[n]{n}}$. Имаме
+\[
+\lim_{n \to \infty} q_n = \lim_{n \to \infty} \frac{n^3\left(1 + \frac{\sin(n!)}{n^3}\right)}{n^2\left(1 + \frac{\sqrt[n]{n}}{n^2}\right)} = \infty,
+\]
+тъй като $\sin(n!)$ е ограничена ($\frac{\sin(n!)}{n^3} \to 0$) и $\sqrt[n]{n} \to 1$ ($\frac{\sqrt[n]{n}}{n^2} \to 0$).
+
+Преобразуваме израза:
+\begin{align*}
+\lim_{n \to \infty} \left(\frac{n^2 - 2}{n^2 - 2n - 3}\right)^{\frac{n^3 + \sin(n!)}{\sqrt[n]{n} + n^2}} &= \lim_{n \to \infty} \left(1 + \frac{n^2 - 2}{n^2 - 2n - 3} - 1\right)^{q_n} \\
+&= \lim_{n \to \infty} \left(1 + \frac{1 + 2n}{n^2 - 2n - 3}\right)^{q_n} = \lim_{n \to \infty} \left(1 + \frac{p_n}{q_n}\right)^{q_n},
+\end{align*}
+където
+\[
+p_n = \left(\frac{1 + 2n}{n^2 - 2n - 3}\right)\left(\frac{n^3 + \sin(n!)}{\sqrt[n]{n} + n^2}\right).
+\]
+Намираме границата на $p_n$:
+\[
+\lim_{n \to \infty} p_n = \lim_{n \to \infty} \frac{n^4 \left(2 + \frac{1}{n}\right)\left(1 + \frac{\sin(n!)}{n^3}\right)}{n^4 \left(1 - \frac{2}{n} - \frac{3}{n^2}\right)\left(1 + \frac{\sqrt[n]{n}}{n^2}\right)} = \frac{2 \cdot 1}{1 \cdot 1} = 2.
+\]
+Тогава търсената граница е
+\[
+\lim_{n \to \infty} \left(1 + \frac{p_n}{q_n}\right)^{q_n} = e^{\lim_{n \to \infty} p_n} = e^2.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 11}
+Да се пресметне границата $\displaystyle \lim_{n \to \infty} \frac{n \sqrt[n]{\lg n}}{\left(1 + \frac{1}{n}\right)^{n^2}}$.
+\end{problembox}
+
+\begin{solution}
+По неравенството на Бернули за $\forall n \in \mathbb{N}$ имаме
+\[
+\left(1 + \frac{1}{n}\right)^n \ge 1 + n \cdot \frac{1}{n} = 2 \implies \left(1 + \frac{1}{n}\right)^{n^2} = \left[\left(1 + \frac{1}{n}\right)^n\right]^n \ge 2^n.
+\]
+Освен това за достатъчно големи $n$ е изпълнено $1 \le \lg n \le n$, следователно $1 \le \sqrt[n]{\lg n} \le \sqrt[n]{n}$. От биномната формула за $n \ge 3$ следва $2^n = (1+1)^n > \binom{n}{2} = \frac{n(n-1)}{2}$, откъдето получаваме оценката:
+\[
+0 < \frac{n \sqrt[n]{\lg n}}{\left(1 + \frac{1}{n}\right)^{n^2}} \le \frac{n \sqrt[n]{n}}{2^n} < \frac{2 \sqrt[n]{n}}{n - 1}.
+\]
+Тъй като $\lim_{n \to \infty} \sqrt[n]{n} = 1$ и $\lim_{n \to \infty} \frac{2}{n - 1} = 0$, то $\lim_{n \to \infty} \frac{2 \sqrt[n]{n}}{n - 1} = 0$. По теоремата за граничен преход в неравенства следва:
+\[
+\lim_{n \to \infty} \frac{n \sqrt[n]{\lg n}}{\left(1 + \frac{1}{n}\right)^{n^2}} = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 12}
+Да се пресметне границата $\displaystyle \lim_{n \to \infty} \frac{(2+n)^{100} - n^{100} - 200n^{99}}{n^{98} - 10n^2 + 11}$.
+\end{problembox}
+
+\begin{solution}
+Развиваме $(2+n)^{100} = (n+2)^{100}$ по бинома на Нютон:
+\begin{align*}
+(n+2)^{100} &= n^{100} + n^{99} \cdot 2 \binom{100}{1} + n^{98} \cdot 2^2 \binom{100}{2} + \dots + 2^{100} \binom{100}{100} \\
+&= n^{100} + 200n^{99} + 19\,800 n^{98} + \dots + 2^{100},
+\end{align*}
+тъй като $2^2 \binom{100}{2} = 4 \cdot \frac{100 \cdot 99}{2} = 19\,800$. Оттук числителят е:
+\[
+(2+n)^{100} - n^{100} - 200n^{99} = n^{98} \left(19\,800 + \frac{2^3 \binom{100}{3}}{n} + \dots + \frac{2^{100} \binom{100}{100}}{n^{98}}\right).
+\]
+Заместваме в границата:
+\[
+\lim_{n \to \infty} \frac{n^{98} \left(19\,800 + \frac{2^3 \binom{100}{3}}{n} + \dots + \frac{2^{100}}{n^{98}}\right)}{n^{98} \left(1 - \frac{10}{n^{96}} + \frac{11}{n^{98}}\right)} = 19\,800.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 13}
+Да се пресметне границата $\displaystyle \lim_{n \to \infty} \frac{n!}{n^n}$.
+\end{problembox}
+
+\begin{corollary}{Оценка за $\ln\left(1 + \frac{1}{n}\right)$}{cor:ln_bound}
+От неравенството $\left(1 + \frac{1}{n}\right)^n \le e \le \left(1 + \frac{1}{n}\right)^{n+1}$ след логаритмуване получаваме
+\[
+n \ln\left(1 + \frac{1}{n}\right) \le 1 \le (n+1) \ln\left(1 + \frac{1}{n}\right),
+\]
+откъдето за $\forall n \in \mathbb{N}$:
+\[
+\frac{1}{n+1} \le \ln\left(1 + \frac{1}{n}\right) \le \frac{1}{n}.
+\]
+Умножавайки по $n$, имаме
+\[
+\frac{n}{n+1} \le n \ln\left(1 + \frac{1}{n}\right) \le 1 \implies \lim_{n \to \infty} n \ln\left(1 + \frac{1}{n}\right) = 1.
+\]
+\end{corollary}
+
+\begin{problembox}{Допълнителна задача}
+Дадени са редиците
+\[
+a_n = \left(\sum_{k=1}^{n} \frac{1}{k}\right) - \ln(n+1), \qquad b_n = \left(\sum_{k=1}^{n} \frac{1}{k}\right) - \ln(n).
+\]
+Да се докаже, че $(a_n)_{n \in \mathbb{N}}$ и $(b_n)_{n \in \mathbb{N}}$ са сходящи и $\lim_{n \to \infty} a_n = \lim_{n \to \infty} b_n = C$.
+\end{problembox}
+
+\begin{solution}
+За $(a_n)_{n \in \mathbb{N}}$ пресмятаме:
+\begin{align*}
+a_{n+1} - a_n &= \sum_{k=1}^{n+1} \frac{1}{k} - \ln(n+2) - \sum_{k=1}^{n} \frac{1}{k} + \ln(n+1) \\
+&= \frac{1}{n+1} + \ln(n+1) - \ln(n+2) = \frac{1}{n+1} - \ln\left(\frac{n+2}{n+1}\right) \\
+&= \frac{1}{n+1} - \ln\left(1 + \frac{n+2}{n+1} - 1\right) = \frac{1}{n+1} - \ln\left(1 + \frac{1}{n+1}\right).
+\end{align*}
+Но $\ln\left(1 + \frac{1}{m}\right) \le \frac{1}{m}$ за $\forall m \in \mathbb{N}$ (всъщност строго $<$), следователно
+\[
+a_{n+1} - a_n = \frac{1}{n+1} - \ln\left(1 + \frac{1}{n+1}\right) \ge 0 \implies a_{n+1} \ge a_n,
+\]
+т.е.\ $(a_n)_{n \in \mathbb{N}}$ е растяща.
+
+За $(b_n)_{n \in \mathbb{N}}$ имаме:
+\[
+b_{n+1} - b_n = \sum_{k=1}^{n+1} \frac{1}{k} - \ln(n+1) - \sum_{k=1}^{n} \frac{1}{k} + \ln(n) = \frac{1}{n+1} - \ln\left(1 + \frac{1}{n}\right).
+\]
+Тъй като $\frac{1}{n+1} \le \ln\left(1 + \frac{1}{n}\right)$ за $\forall n \in \mathbb{N}$, следва $b_{n+1} - b_n \le 0$, т.е.\ $(b_n)_{n \in \mathbb{N}}$ е намаляваща.
+
+Разглеждаме разликата $b_n - a_n$:
+\[
+b_n - a_n = \ln(n+1) - \ln(n) = \ln\left(\frac{n+1}{n}\right) = \ln\left(1 + \frac{1}{n}\right) > 0,
+\]
+откъдето $a_n < b_n$ за $\forall n \in \mathbb{N}$. Понеже $(a_n)$ е растяща и $(b_n)$ е намаляваща, за $\forall n \in \mathbb{N}$ са верни неравенствата
+\[
+1 - \ln 2 = a_1 \le a_n < b_n \le b_1 = 1.
+\]
+Така $(a_n)_{n \in \mathbb{N}}$ е растяща и ограничена отгоре, а $(b_n)_{n \in \mathbb{N}}$ е намаляваща и ограничена отдолу, следователно и двете редици са сходящи.
+
+Накрая,
+\[
+\lim_{n \to \infty} (b_n - a_n) = \lim_{n \to \infty} \ln\left(1 + \frac{1}{n}\right) = \ln 1 = 0,
+\]
+откъдето следва, че $\lim_{n \to \infty} a_n = \lim_{n \to \infty} b_n = C$.
+\end{solution}

@@ -1,0 +1,255 @@
+\section{Упражнение - 01 декември 2026 г.}
+
+\begin{problembox}{Задача 1}
+Да се намери границата:
+\[
+\lim_{n \to \infty} \sum_{k=1}^{n} \left( \sqrt{1 + \frac{k}{n^2}} - 1 \right).
+\]
+\end{problembox}
+
+\begin{solution}
+Използваме развитието $(1 + t)^\alpha = 1 + \alpha t + o(t)$ при $t \to 0$:
+\begin{align*}
+\lim_{n \to \infty} \sum_{k=1}^{n} \left( \sqrt{1 + \frac{k}{n^2}} - 1 \right)
+&= \lim_{n \to \infty} \sum_{k=1}^{n} \left( 1 + \frac{1}{2} \cdot \frac{k}{n^2} + o\left(\frac{k}{n^2}\right) - 1 \right) \\
+&= \lim_{n \to \infty} \left( \sum_{k=1}^{n} \frac{k}{2n^2} + \sum_{k=1}^{n} o\left(\frac{k}{n^2}\right) \right) \\
+&= \lim_{n \to \infty} \left( \frac{1}{2n^2} \sum_{k=1}^{n} k + \sum_{k=1}^{n} o\left(\frac{k}{n^2}\right) \right) \\
+&= \lim_{n \to \infty} \frac{n(n+1)}{4n^2} + \lim_{n \to \infty} \sum_{k=1}^{n} o\left(\frac{k}{n^2}\right) \\
+&= \lim_{n \to \infty} \frac{n^2 \left(1 + \frac{1}{n}\right)}{4n^2} + \lim_{n \to \infty} \sum_{k=1}^{n} o\left(\frac{k}{n^2}\right) \\
+&= \frac{1}{4} + \lim_{n \to \infty} \sum_{k=1}^{n} o\left(\frac{k}{n^2}\right).
+\end{align*}
+За второто събираемо имаме (тъй като $\frac{o(k/n^2)}{k/n^2} \to 0$ по дефиниция и $\frac{k}{n} \in [0, 1]$):
+\[
+\lim_{n \to \infty} \frac{o\left(\frac{k}{n^2}\right)}{\frac{1}{n}} = \lim_{n \to \infty} \frac{o\left(\frac{k}{n^2}\right)}{\frac{k}{n^2}} \cdot \frac{\frac{k}{n^2}}{\frac{1}{n}} = 0,
+\]
+откъдето $o\left(\frac{k}{n^2}\right) = o\left(\frac{1}{n}\right)$. Тогава:
+\[
+\sum_{k=1}^{n} o\left(\frac{k}{n^2}\right) = \sum_{k=1}^{n} o\left(\frac{1}{n}\right) = n \cdot o\left(\frac{1}{n}\right) = o(1),
+\]
+където $a_n = o(1)$ означава $\lim_{n \to \infty} a_n = 0$. Следователно:
+\[
+\frac{1}{4} + \lim_{n \to \infty} \sum_{k=1}^{n} o\left(\frac{k}{n^2}\right) = \frac{1}{4} + \lim_{n \to \infty} \frac{o(1)}{1} \cdot 1 = \frac{1}{4} + 0 = \frac{1}{4}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се намери границата ($n \in \mathbb{N}$):
+\[
+\lim_{x \to \infty} \left( \sqrt[n]{\prod_{k=1}^{n} (k + x^2)} - x^2 \right).
+\]
+\end{problembox}
+
+\begin{solution}
+Изнасяме $x^2$ пред скобите:
+\begin{align*}
+\lim_{x \to \infty} \left( \sqrt[n]{\prod_{k=1}^{n} (k + x^2)} - x^2 \right)
+&= \lim_{x \to \infty} x^2 \left( \frac{1}{x^2} \sqrt[n]{\prod_{k=1}^{n} (k + x^2)} - 1 \right) \\
+&= \lim_{x \to \infty} x^2 \left( \sqrt[n]{\prod_{k=1}^{n} \left(\frac{k}{x^2} + 1\right)} - 1 \right) \\
+&= \lim_{x \to \infty} x^2 \left( e^{\frac{1}{n} \ln \left( \prod_{k=1}^{n} \left(\frac{k}{x^2} + 1\right) \right)} - 1 \right) \\
+&= \lim_{x \to \infty} x^2 \left( e^{\underbrace{\frac{1}{n} \sum_{k=1}^{n} \ln\left(\frac{k}{x^2} + 1\right)}_{\to 0}} - 1 \right).
+\end{align*}
+Използваме еквивалентността $e^t - 1 \underset{t \to 0}{\sim} t$:
+\[
+= \lim_{x \to \infty} x^2 \left( \frac{1}{n} \sum_{k=1}^{n} \ln\left(\frac{k}{x^2} + 1\right) \right).
+\]
+Продължаваме:
+\begin{align*}
+&= \lim_{x \to \infty} \frac{x^2}{n} \cdot \sum_{k=1}^{n} \frac{\ln\left(\frac{k}{x^2} + 1\right)}{\frac{k}{x^2}} \cdot \frac{k}{x^2} \\
+&= \frac{1}{n} \sum_{k=1}^{n} \lim_{x \to \infty} \frac{\ln\left(\frac{k}{x^2} + 1\right)}{\frac{k}{x^2}} \cdot k \\
+&= \frac{1}{n} \sum_{k=1}^{n} k = \frac{1}{n} \cdot \frac{n(n+1)}{2} = \frac{n+1}{2}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се намери границата:
+\[
+\lim_{x \to 0} \ln(x) \ln(1 - x).
+\]
+\end{problembox}
+
+\begin{solution}
+Тъй като $\ln(1 - x) \sim -x$ при $x \to 0$, имаме:
+\[
+\lim_{x \to 0} \ln(x) \ln(1 - x) = \lim_{x \to 0} \bigl(-x \ln(x)\bigr).
+\]
+Полагаме $y = \frac{1}{x}$ (при $x > 0$ имаме $y \to \infty$):
+\[
+= \lim_{y \to \infty} -\frac{\ln\left(\frac{1}{y}\right)}{y} = \lim_{y \to \infty} -\frac{-\ln(y)}{y} = \lim_{y \to \infty} \frac{\ln(y)}{y} = 0.
+\]
+\end{solution}
+
+\subsection*{Формула на Тейлър}
+
+Нека $f : \Delta \to \mathbb{R}$ е диференцируема в т. $x_0 \in \Delta$. Тогава:
+\begin{align*}
+f'(x_0) &= \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} \\
+&\implies \lim_{x \to x_0} \frac{f(x) - f(x_0) - f'(x_0)(x - x_0)}{x - x_0} = 0 \\
+&\implies f(x) - f(x_0) - f'(x_0)(x - x_0) = o(x - x_0) \\
+&\implies f(x) = f(x_0) + f'(x_0)(x - x_0) + o(x - x_0) \quad \text{(линейна апроксимация).}
+\end{align*}
+
+\begin{theorem}{Формула на Тейлър с остатък на Пеано}{thm:taylor-peano}
+Нека $f$ е $(n-1)$ пъти диференцируема в $\Delta$ и $n$ пъти диференцируема в $x_0$ (следователно съществува $f^{(n)}(x_0)$). Тогава:
+\[
+f(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{f''(x_0)}{2!}(x - x_0)^2 + \dots + \frac{f^{(n)}(x_0)}{n!}(x - x_0)^n + R_n(x),
+\]
+или накратко
+\[
+f(x) = P_n(x - x_0) + R_n(x),
+\]
+където $P_n(x - x_0)$ е \textbf{полиномът на Тейлър} от степен $n$ за $f$ около т. $x_0$, а $R_n(x)$ е грешката на приближението (\textbf{остатък във формата на Пеано}):
+\[
+R_n(x) = o\bigl((x - x_0)^n\bigr).
+\]
+\end{theorem}
+
+\begin{definition}{Формула на Маклорен}{def:maclaurin}
+При $x_0 = 0$ формулата на Тейлър се нарича \textbf{формула на Маклорен}.
+\end{definition}
+
+Някои основни примери (развитие по формулата на Маклорен):
+\begin{align*}
+e^x &= 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} + o(x^n), \\
+\sin x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} + \dots + (-1)^n \frac{x^{2n+1}}{(2n+1)!} + o(x^{2n+1}), \\
+\cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} + \dots + (-1)^n \frac{x^{2n}}{(2n)!} + o(x^{2n}), \\
+\ln(1 + x) &= x - \frac{x^2}{2} + \frac{x^3}{3} + \dots + (-1)^{n-1} \frac{x^n}{n} + o(x^n), \\
+(1 + x)^\alpha &= 1 + \alpha x + \binom{\alpha}{2} x^2 + \dots + \binom{\alpha}{n} x^n + o(x^n), \quad \alpha \in \mathbb{R}, \\
+\frac{1}{1 - x} &= 1 + x + x^2 + \dots + x^n + o(x^n),
+\end{align*}
+където за $\alpha \in \mathbb{R}$ обобщеният биномен коефициент е:
+\[
+\binom{\alpha}{k} = \frac{\alpha(\alpha - 1)\cdots(\alpha - k + 1)}{k!}.
+\]
+
+\begin{problembox}{Задача 4}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{e^x + e^{-x} - 2\cos x}{x^2}.
+\]
+\end{problembox}
+
+\begin{solution}
+Развиваме функциите по формулата на Маклорен до $o(x^2)$:
+\begin{align*}
+e^x &= 1 + x + \frac{x^2}{2} + o(x^2), \\
+e^{-x} &= 1 - x + \frac{x^2}{2} + o(x^2), \\
+\cos x &= 1 - \frac{1}{2}x^2 + o(x^2).
+\end{align*}
+Заместваме в границата:
+\begin{align*}
+\lim_{x \to 0} \frac{e^x + e^{-x} - 2\cos x}{x^2}
+&= \lim_{x \to 0} \frac{1 + x + \frac{x^2}{2} + o(x^2) + 1 - x + \frac{x^2}{2} + o(x^2) - 2\left(1 - \frac{1}{2}x^2 + o(x^2)\right)}{x^2} \\
+&= \lim_{x \to 0} \frac{2x^2 + o(x^2)}{x^2} = \lim_{x \to 0} \frac{2x^2}{x^2} + \lim_{x \to 0} \frac{o(x^2)}{x^2} = 2 + 0 = 2.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 5}
+Да се намери границата:
+\[
+\lim_{x \to \infty} \left( x - x^2 \cdot \ln\left(1 + \frac{1}{x}\right) \right).
+\]
+\end{problembox}
+
+\begin{solution}
+Полагаме $y = \frac{1}{x}$. При $x \to \infty$ имаме $y \to 0$:
+\begin{align*}
+\lim_{x \to \infty} \left( x - x^2 \cdot \ln\left(1 + \frac{1}{x}\right) \right)
+&= \lim_{y \to 0} \left( \frac{1}{y} - \frac{\ln(1 + y)}{y^2} \right) \\
+&= \lim_{y \to 0} \frac{y - \ln(1 + y)}{y^2} \\
+&= \lim_{y \to 0} \frac{y - \left(y - \frac{y^2}{2} + o(y^2)\right)}{y^2} \\
+&= \lim_{y \to 0} \frac{\frac{y^2}{2} + o(y^2)}{y^2} = \frac{1}{2}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 6}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{e^{\sqrt{1+x}} - e^{1 + \frac{x}{2}}}{x^2}.
+\]
+\end{problembox}
+
+\begin{solution}
+Границата е от вида $\left[\frac{0}{0}\right]$. Изнасяме $e^{1 + \frac{x}{2}}$ пред скоби:
+\begin{align*}
+\lim_{x \to 0} \frac{e^{\sqrt{1+x}} - e^{1 + \frac{x}{2}}}{x^2}
+&= \lim_{x \to 0} \frac{e^{1 + \frac{x}{2}} \left( e^{\underbrace{\sqrt{1+x} - 1 - \frac{x}{2}}_{\to 0}} - 1 \right)}{x^2} \\
+&= \lim_{x \to 0} \frac{e^{1 + \frac{x}{2}} \left( \sqrt{1+x} - 1 - \frac{x}{2} \right)}{x^2} \\
+&= e \cdot \lim_{x \to 0} \frac{\left( 1 + \frac{1}{2}x + \frac{\frac{1}{2}\left(-\frac{1}{2}\right)}{2}x^2 + o(x^2) \right) - 1 - \frac{x}{2}}{x^2} \\
+&= e \cdot \lim_{x \to 0} \frac{-\frac{x^2}{8} + o(x^2)}{x^2} = -\frac{e}{8}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 7}
+Да се намери границата:
+\[
+\lim_{x \to 0} \left( x - \ln(1 + x) + \cos\left(x e^{-x}\right) \right)^{\frac{1}{x^3}}.
+\]
+\end{problembox}
+
+\begin{solution}
+Границата е от вида $\left[1^\infty\right]$. Развиваме събираемите в основата до $o(x^3)$:
+\begin{align*}
+\ln(1 + x) &= x - \frac{x^2}{2} + \frac{x^3}{3} + o(x^3), \\
+\cos\left(x \cdot e^{-x}\right) &= \cos\left(x \cdot \left(1 - x + \frac{x^2}{2} + o(x^2)\right)\right) \\
+&= \cos\left(x - x^2 + \frac{x^3}{2} + o(x^3)\right) \\
+&= 1 - \frac{1}{2}\left(x - x^2 + \frac{x^3}{2} + o(x^3)\right)^2 + o\left(\left(x - x^2 + \frac{x^3}{2} + o(x^3)\right)^3\right) \\
+&= 1 - \frac{1}{2}x^2 + x^3 + o(x^3),
+\end{align*}
+тъй като $o\left(\left(x - x^2 + \frac{x^3}{2} + o(x^3)\right)^3\right) = o(x^3)$. Заместваме в границата:
+\begin{align*}
+\lim_{x \to 0} \left( x - \ln(1 + x) + \cos\left(x e^{-x}\right) \right)^{\frac{1}{x^3}}
+&= \lim_{x \to 0} \left( x - x + \frac{x^2}{2} - \frac{x^3}{3} + o(x^3) + 1 - \frac{1}{2}x^2 + x^3 + o(x^3) \right)^{\frac{1}{x^3}} \\
+&= \lim_{x \to 0} \left( 1 + \frac{2}{3}x^3 + o(x^3) \right)^{\frac{1}{x^3}} \\
+&= e^{\lim_{x \to 0} \frac{\ln\left(1 + \left(\frac{2}{3}x^3 + o(x^3)\right)\right)}{x^3}} \\
+&= e^{\lim_{x \to 0} \frac{\frac{2}{3}x^3 + o(x^3)}{x^3}} = e^{\frac{2}{3}}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 8}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{\ln(1+x) \cdot \ln(1+2x) \cdot \ln(1+3x) - 6x^3}{x^4}.
+\]
+\end{problembox}
+
+\begin{solution}
+Развиваме логаритмите до $o(x^4)$ (забелязваме, че всъщност е достатъчно да развием всеки от тях само до $o(x^2)$):
+\begin{align*}
+\ln(1+x) &= x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + o(x^4), \\
+\ln(1+2x) &= 2x - 2x^2 + \frac{8x^3}{3} - 4x^4 + o(x^4), \\
+\ln(1+3x) &= 3x - \frac{9}{2}x^2 + 9x^3 - \frac{81}{4}x^4 + o(x^4).
+\end{align*}
+Умножаваме последователно:
+\begin{align*}
+\ln(1+x) \cdot \ln(1+2x)
+&= \left(x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + o(x^4)\right)\left(2x - 2x^2 + \frac{8x^3}{3} - 4x^4 + o(x^4)\right) \\
+&= 2x^2 - 2x^3 + \frac{8}{3}x^4 - x^3 + x^4 + \frac{2}{3}x^4 + o(x^4) \\
+&= 2x^2 - 3x^3 + \frac{13}{3}x^4 + o(x^4),
+\end{align*}
+и след това:
+\begin{align*}
+\ln(1+x) \ln(1+2x) \ln(1+3x)
+&= \left(2x^2 - 3x^3 + \frac{13}{3}x^4 + o(x^4)\right)\left(3x - \frac{9}{2}x^2 + 9x^3 - \frac{81}{4}x^4 + o(x^4)\right) \\
+&= 6x^3 - 9x^4 - 9x^4 + o(x^4) = 6x^3 - 18x^4 + o(x^4).
+\end{align*}
+Следователно:
+\[
+\lim_{x \to 0} \frac{\ln(1+x)\ln(1+2x)\ln(1+3x) - 6x^3}{x^4} = \lim_{x \to 0} \frac{6x^3 - 18x^4 + o(x^4) - 6x^3}{x^4} = -18.
+\]
+\end{solution}
+
+\subsection*{За домашно}
+
+\begin{problembox}{Задача 1 (За домашно)}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{\sin(\sin x) - x \sqrt[3]{1 - x^2}}{x^3}.
+\]
+\end{problembox}
+
+\begin{problembox}{Задача 2 (За домашно)}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{4\sqrt[4]{1 - x^2} - 4e^{x^3} + \ln(1 + x^2)}{\operatorname{arctg} x - \sin x}.
+\]
+\end{problembox}

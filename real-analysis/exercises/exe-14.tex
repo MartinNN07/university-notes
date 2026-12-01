@@ -1,0 +1,205 @@
+\section{Упражнение - 24 ноември 2026 г.}
+
+\begin{problembox}{Задача 1}
+За функцията $f(x) = \operatorname{arctg} x$ да се намери $f^{(n)}(0)$.
+\end{problembox}
+
+\begin{solution}
+Пресмятаме първите две производни в $x = 0$:
+\[
+f'(x) = \frac{1}{1+x^2}, \qquad f'(0) = 1 \implies 1 = f'(x)(1+x^2), \tag{1}
+\]
+\[
+f''(x) = -\frac{2x}{(1+x^2)^2}, \qquad f''(0) = 0.
+\]
+За $n \ge 3$ диференцираме $(1)$ $(n-1)$ пъти по формулата на Лайбниц:
+\begin{align*}
+0 &= \left(f'(x)(1+x^2)\right)^{(n-1)} = \sum_{k=0}^{n-1} \binom{n-1}{k} (f')^{(n-1-k)}(x) \cdot (1+x^2)^{(k)} \\
+&= \sum_{k=0}^{n-1} \binom{n-1}{k} f^{(n-k)}(x) \cdot (1+x^2)^{(k)} \\
+&= \binom{n-1}{0} f^{(n)}(x)(1+x^2) + \binom{n-1}{1} f^{(n-1)}(x)(1+x^2)' + \binom{n-1}{2} f^{(n-2)}(x)(1+x^2)'' \\
+&= (1+x^2) f^{(n)}(x) + (n-1) 2x f^{(n-1)}(x) + \frac{(n-1)(n-2)}{2} \cdot 2 f^{(n-2)}(x).
+\end{align*}
+За $x = 0$ получаваме рекурентната връзка:
+\[
+0 = f^{(n)}(0) + (n-1)(n-2) f^{(n-2)}(0) \implies f^{(n)}(0) = -(n-1)(n-2) f^{(n-2)}(0).
+\]
+
+\begin{itemize}
+    \item За $n$ четно: от $f''(0) = 0$ (и $f(0) = 0$) по индукция следва $f^{(n)}(0) = 0$.
+    \item За $n$ нечетно ($n = 2k+1$, $k \ge 0$):
+    \begin{align*}
+    f^{(n)}(0) &= -(n-1)(n-2) f^{(n-2)}(0) = +(n-1)(n-2)(n-3)(n-4) f^{(n-4)}(0) = \dots \\
+    &= (-1)^k (n-1)! \cdot f'(0) = (-1)^k (n-1)! = (-1)^k (2k)!.
+    \end{align*}
+\end{itemize}
+\end{solution}
+
+\begin{problembox}{Задача за вкъщи}
+Да се докаже, че ако $f : \mathbb{R} \to \mathbb{R}$ е нечетна функция (и $2k$-кратно диференцируема в $0$), то $f^{(2k)}(0) = 0$ за всяко $k \in \mathbb{N}$.
+\end{problembox}
+
+\subsection*{Теореми на Лопитал}
+
+\begin{theorem}{Теорема на Лопитал (случай $\frac{0}{0}$)}{thm:lhopital_00}
+Нека $f, g : (a, b] \to \mathbb{R}$, $f$ и $g$ са диференцируеми в $(a, b)$ и са непрекъснати в т.~$b$, като $f(b) = g(b) = 0$, $g'(x) \neq 0$ за всяко $x \in (a, b)$ и $\lim_{\substack{x \to b \\ x < b}} \frac{f'(x)}{g'(x)}$ съществува. Тогава
+\[
+\lim_{\substack{x \to b \\ x < b}} \frac{f(x)}{g(x)} = \lim_{\substack{x \to b \\ x < b}} \frac{f'(x)}{g'(x)}.
+\]
+\end{theorem}
+
+\begin{theorem}{Теорема на Лопитал (случай $\frac{\infty}{\infty}$)}{thm:lhopital_inf}
+Нека $f, g : (a, b) \to \mathbb{R}$ са диференцируеми в $(a, b)$, $\lim_{\substack{x \to b \\ x < b}} f(x) = \lim_{\substack{x \to b \\ x < b}} g(x) = \infty$, $g'(x) \neq 0$ за всяко $x \in (a, b)$ и $\lim_{\substack{x \to b \\ x < b}} \frac{f'(x)}{g'(x)}$ съществува. Тогава
+\[
+\lim_{\substack{x \to b \\ x < b}} \frac{f(x)}{g(x)} = \lim_{\substack{x \to b \\ x < b}} \frac{f'(x)}{g'(x)}.
+\]
+\end{theorem}
+
+\begin{problembox}{Задача 2}
+Да се пресметне границата $\lim_{x \to \infty} \frac{x}{x - \sin x}$.
+\end{problembox}
+
+\begin{solution}
+При опит за прилагане на правилото на Лопитал получаваме:
+\[
+\lim_{x \to \infty} \frac{x}{x - \sin x} = \left[\frac{\infty}{\infty}\right] \stackrel{?}{=} \lim_{x \to \infty} \frac{1}{1 - \cos x},
+\]
+но $\lim_{x \to \infty} (1 - \cos x)$ не съществува (а и $1 - \cos x = 0$ за $x = 2k\pi$). Не можем да използваме правилото на Лопитал.
+
+Изнасяме $x$ пред скоби в знаменателя:
+\[
+\lim_{x \to \infty} \frac{x}{x - \sin x} = \lim_{x \to \infty} \frac{x}{x \left(1 - \frac{\sin x}{x}\right)} = \frac{1}{1 - 0} = 1.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се пресметне границата $\lim_{x \to 0} \frac{x^2 \sin \frac{1}{x}}{\sin 2x}$.
+\end{problembox}
+
+\begin{solution}
+При опит за прилагане на правилото на Лопитал получаваме:
+\[
+\lim_{x \to 0} \frac{x^2 \sin \frac{1}{x}}{\sin 2x} = \left[\frac{0}{0}\right] \stackrel{?}{=} \lim_{x \to 0} \frac{2x \sin \frac{1}{x} + x^2 \cos\left(\frac{1}{x}\right) \cdot \left(-\frac{1}{x^2}\right)}{2 \cos 2x} = \lim_{x \to 0} \frac{2x \sin \frac{1}{x} - \cos\left(\frac{1}{x}\right)}{2 \cos 2x},
+\]
+но $\lim_{x \to 0} \left(2x \sin \frac{1}{x} - \cos\left(\frac{1}{x}\right)\right)$ не съществува, затова Лопитал е неприложим.
+
+Използвайки еквивалентността $\sin 2x \sim 2x$ при $x \to 0$, получаваме (като произведение на клоняща към $0$ функция и ограничена функция):
+\[
+\lim_{x \to 0} \frac{x^2 \sin \frac{1}{x}}{\sin 2x} = \lim_{x \to 0} \frac{x^2 \sin \frac{1}{x}}{2x} = \lim_{x \to 0} \frac{x \sin \frac{1}{x}}{2} = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 4}
+Да се пресметне границата $\lim_{x \to 0} \frac{\sin x - x}{x^2}$.
+\end{problembox}
+
+\begin{solution}
+Прилагаме последователно правилото на Лопитал:
+\[
+\lim_{x \to 0} \frac{\sin x - x}{x^2} = \left[\frac{0}{0}\right] = \lim_{x \to 0} \frac{\cos x - 1}{2x} = \left[\frac{0}{0}\right] = \lim_{x \to 0} \frac{-\sin x}{2} = 0.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 5}
+Да се пресметне границата $\lim_{x \to 0} \frac{(1+x)^{\frac{1}{x}} - e}{x}$.
+\end{problembox}
+
+\begin{solution}
+Записваме $(1+x)^{\frac{1}{x}} = e^{\frac{\ln(1+x)}{x}}$ и използваме еквивалентността $e^t - 1 \sim t$ при $t \to 0$:
+\begin{align*}
+\lim_{x \to 0} \frac{(1+x)^{\frac{1}{x}} - e}{x} &= \left[\frac{0}{0}\right] = \lim_{x \to 0} \frac{e^{\frac{\ln(1+x)}{x}} - e}{x} = \lim_{x \to 0} \frac{e \left(e^{\frac{\ln(1+x)}{x} - 1} - 1\right)}{x} \\
+&= \lim_{x \to 0} \frac{e\left(\frac{\ln(1+x)}{x} - 1\right)}{x} = \lim_{x \to 0} \frac{e\left(\ln(1+x) - x\right)}{x^2} = \left[\frac{0}{0}\right] \\
+&= \lim_{x \to 0} \frac{e\left(\frac{1}{1+x} - 1\right)}{2x} = \lim_{x \to 0} \frac{e \cdot (-x)}{2x(1+x)} = \lim_{x \to 0} \frac{-e}{2(1+x)} = -\frac{e}{2}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 6}
+Да се пресметне границата $\lim_{x \to 0} \left(\frac{1}{x^2} - \operatorname{cotg}^2 x\right)$.
+\end{problembox}
+
+\begin{solution}
+Привеждаме под общ знаменател, разлагаме числителя като разлика на квадрати и използваме $\sin x \sim x$ при $x \to 0$:
+\begin{align*}
+\lim_{x \to 0} \left(\frac{1}{x^2} - \operatorname{cotg}^2 x\right) &= \lim_{x \to 0} \left(\frac{1}{x^2} - \frac{\cos^2 x}{\sin^2 x}\right) = \lim_{x \to 0} \frac{\sin^2 x - x^2 \cos^2 x}{\sin^2 x \cdot x^2} \\
+&= \lim_{x \to 0} \frac{(\sin x - x \cos x)(\sin x + x \cos x)}{x^4} \\
+&= \lim_{x \to 0} \frac{x(\sin x - x \cos x)\left(\frac{\sin x}{x} + \cos x\right)}{x^4} \\
+&= \lim_{x \to 0} \frac{2(\sin x - x \cos x)}{x^3} = \left[\frac{0}{0}\right] \\
+&= \lim_{x \to 0} \frac{2(\cos x - \cos x + x \sin x)}{3x^2} = \lim_{x \to 0} \frac{2 \sin x}{3x} = \frac{2}{3}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 7}
+Да се пресметне границата $\lim_{x \to \infty} x \left(\operatorname{arctg}\left(\frac{x+1}{x+2}\right) - \frac{\pi}{4}\right)$.
+\end{problembox}
+
+\begin{solution}
+Преобразуваме неопределеността $[\infty \cdot 0]$ във вида $\left[\frac{0}{0}\right]$ и прилагаме правилото на Лопитал:
+\begin{align*}
+\lim_{x \to \infty} x \left(\operatorname{arctg}\left(\frac{x+1}{x+2}\right) - \frac{\pi}{4}\right) &= [\infty \cdot 0] = \lim_{x \to \infty} \frac{\operatorname{arctg}\left(\frac{x+1}{x+2}\right) - \frac{\pi}{4}}{\frac{1}{x}} = \left[\frac{0}{0}\right] \\
+&= \lim_{x \to \infty} \frac{\frac{1}{1 + \left(\frac{x+1}{x+2}\right)^2} \cdot \frac{1}{(x+2)^2}}{-\frac{1}{x^2}} = \lim_{x \to \infty} \frac{\frac{(x+2)^2}{(x+2)^2 + (x+1)^2} \cdot \frac{1}{(x+2)^2}}{-\frac{1}{x^2}} \\
+&= -\lim_{x \to \infty} \frac{x^2}{(x+1)^2 + (x+2)^2} = -\lim_{x \to \infty} \frac{x^2}{x^2 \left[\left(1 + \frac{1}{x}\right)^2 + \left(1 + \frac{2}{x}\right)^2\right]} = -\frac{1}{2}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 8}
+Да се пресметне границата $\lim_{x \to +\infty} \left(\operatorname{tg} \frac{\pi x}{2x+1}\right)^{\frac{1}{x}}$.
+\end{problembox}
+
+\begin{solution}
+Имаме неопределеност $[\infty^0]$, затова записваме израза чрез експонента:
+\[
+\lim_{x \to +\infty} \left(\operatorname{tg} \frac{\pi x}{2x+1}\right)^{\frac{1}{x}} = \lim_{x \to +\infty} e^{\frac{1}{x} \ln\left(\operatorname{tg} \frac{\pi x}{2x+1}\right)}.
+\]
+Намираме границата на степенния показател чрез правилото на Лопитал:
+\begin{align*}
+\lim_{x \to +\infty} \frac{\ln\left(\operatorname{tg} \frac{\pi x}{2x+1}\right)}{x} &= \left[\frac{\infty}{\infty}\right] = \lim_{x \to +\infty} \frac{\operatorname{cotg}\left(\frac{\pi x}{2x+1}\right) \cdot \frac{1}{\cos^2\left(\frac{\pi x}{2x+1}\right)} \cdot \frac{\pi}{(2x+1)^2}}{1} \\
+&= \lim_{x \to +\infty} \frac{\pi}{\sin\left(\frac{\pi x}{2x+1}\right) \cos\left(\frac{\pi x}{2x+1}\right) (2x+1)^2} \\
+&= \lim_{x \to +\infty} \frac{2\pi}{\sin\left(\frac{2\pi x}{2x+1}\right) (2x+1)^2} \\
+&= 2\pi \lim_{x \to +\infty} \frac{1}{\sin\left(\pi - \frac{2\pi x}{2x+1}\right) (2x+1)^2} \\
+&= 2\pi \lim_{x \to +\infty} \frac{1}{\sin\left(\frac{\pi}{2x+1}\right) (2x+1)^2} \\
+&= 2\pi \lim_{x \to +\infty} \frac{1}{\frac{\pi}{2x+1} \cdot (2x+1)^2} = 2 \lim_{x \to +\infty} \frac{1}{2x+1} = 0.
+\end{align*}
+Следователно търсената граница е $e^0 = 1$.
+\end{solution}
+
+\begin{problembox}{Задача 9}
+Да се пресметне границата $\lim_{x \to 0^+} (\operatorname{cotg} x)^{\sin x}$.
+\end{problembox}
+
+\begin{solution}
+Имаме неопределеност $[\infty^0]$, затова записваме:
+\[
+\lim_{x \to 0^+} (\operatorname{cotg} x)^{\sin x} = \lim_{x \to 0^+} e^{\sin x \cdot \ln(\operatorname{cotg} x)}.
+\]
+Пресмятаме границата на степенния показател, като използваме $\sin x \sim x$ при $x \to 0^+$ и правилото на Лопитал:
+\begin{align*}
+\lim_{x \to 0^+} \sin x \cdot \ln(\operatorname{cotg} x) &= \lim_{x \to 0^+} x \cdot \ln(\operatorname{cotg} x) = \lim_{x \to 0^+} \frac{\ln(\operatorname{cotg} x)}{\frac{1}{x}} = \left[\frac{\infty}{\infty}\right] \\
+&= \lim_{x \to 0^+} \frac{-\operatorname{tg} x \cdot \frac{1}{\sin^2 x}}{-\frac{1}{x^2}} = \lim_{x \to 0^+} \frac{x^2}{\sin x \cos x} \\
+&= \lim_{x \to 0^+} \frac{2x^2}{\sin 2x} = \lim_{x \to 0^+} \frac{2x^2}{2x} = \lim_{x \to 0^+} x = 0.
+\end{align*}
+Следователно
+\[
+\lim_{x \to 0^+} e^{\sin x \cdot \ln(\operatorname{cotg} x)} = e^0 = 1.
+\]
+\end{solution}
+
+\subsection*{За домашно}
+
+\begin{problembox}{Задача 1}
+$\displaystyle \lim_{x \to 1} \left(\frac{1}{\ln(x)} - \frac{1}{x-1}\right)$.
+\end{problembox}
+
+\begin{problembox}{Задача 2}
+$\displaystyle \lim_{x \to 0} \ln x \cdot \ln(1-x)$.
+\end{problembox}
+
+\begin{problembox}{Задача 3}
+$\displaystyle \lim_{x \to 1} \frac{x^x - x}{\ln(x) - x + 1}$.
+\end{problembox}
+
+\begin{problembox}{Задача 4}
+$\displaystyle \lim_{n \to \infty} \sum_{k=1}^{n} \left(\sqrt{1 + \frac{k}{n^2}} - 1\right)$.
+\end{problembox}
+
+\begin{problembox}{Задача 5}
+$\displaystyle \lim_{x \to \infty} \left(\sqrt[n]{\prod_{k=1}^{n} (k + x^2)} - x^2\right), \quad n \in \mathbb{N}$.
+\end{problembox}

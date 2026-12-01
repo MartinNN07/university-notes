@@ -1,0 +1,342 @@
+\section{Упражнение - 10 ноември 2026 г.}
+
+Основна граница:
+\[
+\lim_{x\to 0} (1+x)^{\frac{1}{x}} = e.
+\]
+
+\begin{problembox}{Задача 1}
+Да се пресметне границата $\displaystyle \lim_{x\to 0} \frac{\ln(1+x)}{x}$.
+\end{problembox}
+\begin{solution}
+\[
+\lim_{x\to 0} \frac{\ln(1+x)}{x}
+= \lim_{x\to 0} \ln\!\left((1+x)^{\frac{1}{x}}\right)
+= \ln\!\left(\lim_{x\to 0} (1+x)^{\frac{1}{x}}\right)
+= \ln(e) = 1.
+\]
+\textbf{Извод:} $\ln(1+t) \underset{t\to 0}{\sim} t$.
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се пресметне границата $\displaystyle \lim_{x\to 0} \frac{e^x - 1}{x}$.
+\end{problembox}
+\begin{solution}
+Полагаме $y = e^x \implies x = \ln(y)$. При $x \to 0$ имаме $y \to 1$. Тогава
+\[
+\lim_{x\to 0} \frac{e^x - 1}{x}
+= \lim_{y\to 1} \frac{y - 1}{\ln(y)}.
+\]
+Полагаме $z = y - 1 \implies y = 1 + z$. При $y \to 1$ имаме $z \to 0$:
+\[
+\lim_{y\to 1} \frac{y - 1}{\ln(y)}
+= \lim_{z\to 0} \frac{z}{\ln(z + 1)} = 1.
+\]
+\textbf{Извод:} $e^t - 1 \underset{t\to 0}{\sim} t$.
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се пресметне границата $\displaystyle \lim_{x\to 0} \frac{a^x - 1}{x}$ ($a > 0, \, a \neq 1$).
+\end{problembox}
+\begin{solution}
+\[
+\lim_{x\to 0} \frac{a^x - 1}{x}
+= \lim_{x\to 0} \frac{e^{\ln(a)\cdot x} - 1}{x}
+= \lim_{x\to 0} \ln(a) \cdot \frac{e^{\ln(a)\cdot x} - 1}{x \cdot \ln(a)}
+= \ln(a).
+\]
+Оттук $\displaystyle \lim_{x\to 0} \frac{a^x - 1}{x \cdot \ln(a)} = 1$.
+
+\textbf{Извод:} $a^t - 1 \underset{t\to 0}{\sim} t \cdot \ln(a)$ (при $a > 0, \, a \neq 1$).
+\end{solution}
+
+\begin{problembox}{Задача 3 (втора)}
+Да се намери еквивалентна функция за $1 - \cos t$ при $t \to 0$.
+\end{problembox}
+\begin{solution}
+Използваме тригонометричните тъждества:
+\[
+\sin^2 \frac{t}{2} = \frac{1 - \cos t}{2}, \qquad \cos^2 \frac{t}{2} = \frac{1 + \cos t}{2}.
+\]
+От първото равенство получаваме:
+\[
+1 - \cos t = 2 \sin^2 \frac{t}{2} \underset{t\to 0}{\sim} 2 \cdot \left(\frac{t}{2}\right)^2 = \frac{t^2}{2}.
+\]
+Следователно $1 - \cos t \underset{t\to 0}{\sim} \frac{1}{2} t^2$.
+\end{solution}
+
+\begin{problembox}{Задача 4}
+Да се пресметне границата $\displaystyle \lim_{x\to 0} \frac{(1+x)^\alpha - 1}{x}$, $\alpha \in \mathbb{R}^+$.
+\end{problembox}
+\begin{solution}
+\[
+\lim_{x\to 0} \frac{(1+x)^\alpha - 1}{x}
+= \lim_{x\to 0} \frac{e^{\ln\left((1+x)^\alpha\right)} - 1}{x}
+= \lim_{x\to 0} \frac{e^{\alpha \cdot \ln(1+x)} - 1}{x}
+= \lim_{x\to 0} \frac{\alpha \ln(1+x)}{x} = \alpha,
+\]
+тъй като $e^{\alpha \ln(1+x)} - 1 \underset{x\to 0}{\sim} \alpha \ln(1+x)$. Оттук
+\[
+\lim_{x\to 0} \frac{(1+x)^\alpha - 1}{\alpha \cdot x} = 1 \implies (1+t)^\alpha - 1 \underset{t\to 0}{\sim} \alpha \cdot t.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 5}
+Нека $\lim_{x\to x_0} f(x) = a > 0$ и $\lim_{x\to x_0} g(x) = b$. Да се намери $\lim_{x\to x_0} f(x)^{g(x)}$.
+\end{problembox}
+\begin{solution}
+Представяме степенно-показателния израз като:
+\[
+f(x)^{g(x)} = e^{\ln\left(f(x)^{g(x)}\right)} = e^{g(x)\cdot \ln(f(x))}.
+\]
+Тъй като $\lim_{x\to x_0} f(x) = a > 0$ и $\lim_{x\to x_0} g(x) = b$, получаваме:
+\[
+\lim_{x\to x_0} f(x)^{g(x)} = e^{b \ln(a)} = a^b.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 6}
+Да се пресметне границата $\displaystyle \lim_{x\to\infty} \left(\frac{x^2 + x + 1}{x^2 + 3x + 1}\right)^x$.
+\end{problembox}
+\begin{solution}
+\[
+\lim_{x\to\infty} \left(\frac{x^2 + x + 1}{x^2 + 3x + 1}\right)^x = [1^\infty]
+= \lim_{x\to\infty} \left(1 + \frac{-2x}{x^2 + 3x + 1}\right)^x
+\]
+\[
+= \lim_{x\to\infty} \left[\left(1 + \frac{-2x}{x^2 + 3x + 1}\right)^{\frac{x^2 + 3x + 1}{-2x}}\right]^{\frac{-2x \cdot x}{x^2 + 3x + 1}}
+= e^{\lim_{x\to\infty} -\frac{2x^2}{x^2 + 3x + 1}} = e^{-2}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 7}
+Да се пресметне границата $\displaystyle \lim_{x\to 0} (\cos x)^{\frac{1}{x^2}}$.
+\end{problembox}
+\begin{solution}
+\[
+\lim_{x\to 0} (\cos x)^{\frac{1}{x^2}} = [1^\infty] = \lim_{x\to 0} e^{\frac{\ln(\cos x)}{x^2}}.
+\]
+Намираме границата на степенния показател:
+\[
+\lim_{x\to 0} \frac{\ln(\cos x)}{x^2}
+= \lim_{x\to 0} \frac{\ln(1 + \cos x - 1)}{x^2}
+= \lim_{x\to 0} \frac{\cos x - 1}{x^2}
+= \lim_{x\to 0} \frac{-\frac{x^2}{2}}{x^2} = -\frac{1}{2}.
+\]
+Следователно $\displaystyle \lim_{x\to 0} (\cos x)^{\frac{1}{x^2}} = e^{-\frac{1}{2}}$.
+\end{solution}
+
+\begin{problembox}{Задача 8}
+Да се пресметне границата $\displaystyle \lim_{x\to 0} \frac{2^{\cos x} - 2}{x^2}$.
+\end{problembox}
+\begin{solution}
+\[
+\lim_{x\to 0} \frac{2^{\cos x} - 2}{x^2}
+= \lim_{x\to 0} \frac{2\left(2^{\cos x - 1} - 1\right)}{x^2}
+= \lim_{x\to 0} \frac{2 \cdot (\cos x - 1)\ln 2}{x^2}
+= \lim_{x\to 0} \frac{2 \ln(2) \cdot \left(-\frac{x^2}{2}\right)}{x^2} = -\ln(2).
+\]
+\end{solution}
+
+\begin{problembox}{Задача 9}
+Да се пресметне границата $\displaystyle L = \lim_{x\to\infty} \left(\frac{2^{\frac{1}{x}} + 3^{\frac{1}{x}}}{2}\right)^x$.
+\end{problembox}
+\begin{solution}
+\[
+L = \lim_{x\to\infty} \left(\frac{2^{\frac{1}{x}} + 3^{\frac{1}{x}}}{2}\right)^x
+= \lim_{x\to\infty} e^{x \cdot \ln\left(\frac{2^{\frac{1}{x}} + 3^{\frac{1}{x}}}{2}\right)}.
+\]
+Нека $y = \frac{1}{x}$. При $x \to \infty$ имаме $y \to 0$:
+\[
+L = \lim_{y\to 0} e^{\frac{\ln\left(\frac{2^y + 3^y}{2}\right)}{y}}.
+\]
+Пресмятаме границата на показателя:
+\begin{align*}
+\lim_{y\to 0} \frac{\ln\left(\frac{2^y + 3^y}{2}\right)}{y}
+&= \lim_{y\to 0} \frac{\frac{2^y + 3^y}{2} - 1}{y}
+= \lim_{y\to 0} \frac{\frac{1}{2}(2^y + 3^y - 2)}{y} \\
+&= \frac{1}{2}\lim_{y\to 0} \frac{2^y - 1}{y} + \frac{1}{2}\lim_{y\to 0} \frac{3^y - 1}{y} \\
+&= \frac{1}{2}\lim_{y\to 0} \frac{y\ln(2)}{y} + \frac{1}{2}\lim_{y\to 0} \frac{y\ln(3)}{y}
+= \frac{\ln(2) + \ln(3)}{2}.
+\end{align*}
+Следователно $\displaystyle L = e^{\frac{\ln(2)}{2} + \frac{\ln(3)}{2}} = \sqrt{2} \cdot \sqrt{3} = \sqrt{6}$.
+\end{solution}
+
+\begin{problembox}{Задача 10}
+Да се пресметне границата $\displaystyle L = \lim_{x\to 1} (2 - x)^{\operatorname{tg}\left(\frac{\pi x}{2}\right)}$.
+\end{problembox}
+\begin{solution}
+Нека $y = x - 1$, т.е. $x = y + 1$. При $x \to 1$ имаме $y \to 0$.
+\[
+L = \lim_{x\to 1} (2 - x)^{\operatorname{tg}\left(\frac{\pi x}{2}\right)}
+= \lim_{y\to 0} (1 - y)^{\operatorname{tg}\left(\frac{\pi y}{2} + \frac{\pi}{2}\right)}
+= \lim_{y\to 0} e^{\operatorname{tg}\left(\frac{\pi y}{2} + \frac{\pi}{2}\right) \cdot \ln(1 - y)}.
+\]
+Пресмятаме границата на показателя (използвайки $\operatorname{tg}\left(\frac{\pi y}{2} + \frac{\pi}{2}\right) = -\operatorname{cotg}\left(\frac{\pi y}{2}\right)$ и $\ln(1 - y) \underset{y\to 0}{\sim} -y$):
+\[
+\lim_{y\to 0} \operatorname{tg}\left(\frac{\pi y}{2} + \frac{\pi}{2}\right) \cdot \ln(1 - y)
+= \lim_{y\to 0} y \operatorname{cotg}\left(\frac{\pi y}{2}\right)
+= \lim_{y\to 0} \frac{y}{\operatorname{tg}\left(\frac{\pi y}{2}\right)}
+= \lim_{y\to 0} \frac{y}{\frac{\pi}{2} \cdot y} = \frac{2}{\pi}.
+\]
+Следователно $\displaystyle L = e^{\frac{2}{\pi}}$.
+\end{solution}
+
+\begin{problembox}{Задача 11}
+Да се пресметне границата $\displaystyle \lim_{x\to 0} \frac{\sqrt[6]{1 + \ln(1+x)} - 1}{\sin 2x}$.
+\end{problembox}
+\begin{solution}
+\[
+\lim_{x\to 0} \frac{\sqrt[6]{1 + \ln(1+x)} - 1}{\sin 2x}
+= \lim_{x\to 0} \frac{\sqrt[6]{1 + \ln(1+x)} - 1}{2x}
+= \lim_{x\to 0} \frac{\ln(1+x)}{6 \cdot 2x} = \frac{1}{12}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 12}
+Да се пресметне границата $\displaystyle L = \lim_{x\to 0} \left(\frac{2}{\pi} \cdot \arccos x\right)^{\frac{1}{x}}$.
+\end{problembox}
+\begin{solution}
+\[
+L = \lim_{x\to 0} \left(\frac{2}{\pi} \cdot \arccos x\right)^{\frac{1}{x}} = [1^\infty]
+= \lim_{x\to 0} e^{\frac{1}{x}\ln\left(\frac{2}{\pi}\cdot \arccos x\right)}.
+\]
+Нека $y = \arccos x \implies x = \cos y$. При $x \to 0$ имаме $y \to \frac{\pi}{2}$:
+\[
+L = \lim_{y\to \frac{\pi}{2}} e^{\frac{1}{\cos y}\ln\left(\frac{2}{\pi}\cdot y\right)}
+= e^{\lim_{y\to \frac{\pi}{2}} \frac{\ln\left(\frac{2}{\pi} y\right)}{\cos y}}.
+\]
+Пресмятаме границата на показателя:
+\[
+\lim_{y\to \frac{\pi}{2}} \frac{\ln\left(\frac{2}{\pi} y\right)}{\cos y}
+= \lim_{y\to \frac{\pi}{2}} \frac{\frac{2}{\pi} y - 1}{\cos y}.
+\]
+Полагаме $z = \frac{\pi}{2} - y \implies y = \frac{\pi}{2} - z$. При $y \to \frac{\pi}{2}$ имаме $z \to 0$:
+\[
+\lim_{z\to 0} \frac{\frac{2}{\pi}\left(\frac{\pi}{2} - z\right) - 1}{\cos\left(\frac{\pi}{2} - z\right)}
+= \lim_{z\to 0} \frac{1 - \frac{2z}{\pi} - 1}{\sin(z)}
+= \lim_{z\to 0} -\frac{2z}{\pi \cdot z} = -\frac{2}{\pi}.
+\]
+Следователно $\displaystyle L = e^{-\frac{2}{\pi}}$.
+\end{solution}
+
+\subsection*{Някои граници}
+\begin{itemize}
+    \item $\displaystyle \lim_{x\to\infty} \frac{\log_a x}{x^\alpha} = 0 \quad (a > 0, \, a \neq 1, \, \alpha > 0)$,
+    \item $\displaystyle \lim_{x\to\infty} \frac{x^\alpha}{a^x} = 0 \quad (a > 1, \, \alpha \in \mathbb{R})$.
+\end{itemize}
+
+\begin{problembox}{Задача 13}
+Да се пресметне границата $\displaystyle \lim_{x\to 0} x \cdot \ln(x)$.
+\end{problembox}
+\begin{solution}
+ДМ: $x \in (0, \infty)$. Нека $y = \frac{1}{x}$. При $x \to 0$ имаме $y \to \infty$ (защото $x > 0$):
+\[
+\lim_{x\to 0} x \cdot \ln(x)
+= \lim_{y\to\infty} \frac{\ln\left(\frac{1}{y}\right)}{y}
+= \lim_{y\to\infty} -\frac{\ln(y)}{y} = 0.
+\]
+Следователно $\displaystyle \lim_{x\to 0} x \cdot \ln x = 0$.
+\end{solution}
+
+\subsection*{Важно (композиция на еквивалентни функции)}
+Нека $f(x) = x + 1$ и $g(x) = x$. Тогава
+\[
+\lim_{x\to\infty} \frac{f(x)}{g(x)} = 1 \implies f(x) \underset{x\to\infty}{\sim} g(x).
+\]
+Нека $h(x) = e^x$. Имаме $h(f(x)) = e^{x+1}$ и $h(g(x)) = e^x$, но
+\[
+\lim_{x\to\infty} \frac{h(f(x))}{h(g(x))} = e \implies h(f(x)) \underset{x\to\infty}{\not\sim} h(g(x)).
+\]
+Т.е. ако две функции са еквивалентни, то не е задължително композициите им с трета да са еквивалентни.
+
+\subsection*{Безкрайно малки функции и $o$-малко}
+
+\begin{definition}{Безкрайно малка функция}{def:infinitesimal}
+Нека $f: D \to \mathbb{R}$. Казваме, че $f(x)$ е безкрайно малка при $x \to x_0$, ако
+\[
+\lim_{x\to x_0} f(x) = 0.
+\]
+\end{definition}
+
+\begin{definition}{$o$-малко}{def:little-o}
+Нека $f$ и $g$ са безкрайно малки при $x \to x_0$ и $g(x) \neq 0$ в околност на $x_0$. Казваме, че $f$ е $o$-малко от $g$ при $x \to x_0$, ако
+\[
+\lim_{x\to x_0} \frac{f(x)}{g(x)} = 0.
+\]
+Еквивалентно, $f$ е безкрайно малка от по-висок порядък спрямо $g$. Бележим с $f(x) = o(g(x))$ при $x \to x_0$.
+\end{definition}
+
+\noindent\textbf{Пример:} $x^2 = o(x)$ при $x \to 0$, защото $\displaystyle \lim_{x\to 0} \frac{x^2}{x} = \lim_{x\to 0} x = 0$.
+
+\noindent\textbf{Свойства} (при $x \to 0$):
+\begin{enumerate}
+    \item $o(x) - o(x) = o(x)$
+    \item $c \cdot o(x^\alpha) = o(x^\alpha)$
+    \item $o(x^\alpha) + o(x^\beta) = o\!\left(x^{\min\{\alpha, \beta\}}\right)$
+    \item $o(x^\alpha) \cdot o(x^\beta) = o\!\left(x^{\alpha + \beta}\right)$
+    \item $o\big(o(x^\alpha)\big) = o(x^\alpha)$
+    \item $o(x^\alpha) \cdot x^\beta = o\!\left(x^{\alpha + \beta}\right)$
+\end{enumerate}
+
+\begin{proof}[Доказателство на свойство (4)]
+Нека $f(x) = o(x^\alpha)$ и $g(x) = o(x^\beta)$. По дефиниция:
+\[
+\lim_{x\to 0} \frac{f(x)}{x^\alpha} = 0 \quad \text{и} \quad \lim_{x\to 0} \frac{g(x)}{x^\beta} = 0.
+\]
+Тогава
+\[
+\lim_{x\to 0} \frac{f(x)}{x^\alpha} \cdot \lim_{x\to 0} \frac{g(x)}{x^\beta} = 0 \implies \lim_{x\to 0} \frac{f(x) \cdot g(x)}{x^{\alpha + \beta}} = 0.
+\]
+Следователно $f(x) \cdot g(x) = o\!\left(x^{\alpha + \beta}\right)$, т.е. $o(x^\alpha) \cdot o(x^\beta) = o\!\left(x^{\alpha + \beta}\right)$.
+\end{proof}
+
+\noindent\textbf{Връзка с асимптотичната еквивалентност:}
+\[
+f \underset{x\to x_0}{\sim} g \iff f(x) = g(x) + o(g(x)) \quad \text{при } x \to x_0.
+\]
+
+\noindent\textbf{Примери:}
+\begin{itemize}
+    \item $\sin t \underset{t\to 0}{\sim} t \iff \sin t = t + o(t)$
+    \item $e^t - 1 \underset{t\to 0}{\sim} t \iff e^t - 1 = t + o(t) \implies e^t = 1 + t + o(t)$
+    \item $1 - \cos t \underset{t\to 0}{\sim} \frac{t^2}{2} \iff 1 - \cos(t) = \frac{t^2}{2} + o\!\left(\frac{t^2}{2}\right) \implies \cos(t) = 1 - \frac{t^2}{2} + o(t^2)$
+\end{itemize}
+
+\subsection*{Домашно}
+
+\begin{problembox}{Задача 1}
+$\displaystyle \lim_{x\to 0} \frac{\sqrt{\cos x} - 1}{x^2}$
+\end{problembox}
+
+\begin{problembox}{Задача 2}
+$\displaystyle \lim_{x\to 0} \frac{2 \sin \frac{x}{2} - \sin x}{x^3}$
+\end{problembox}
+
+\begin{problembox}{Задача 3}
+$\displaystyle \lim_{x\to 0} \frac{\operatorname{tg} x - \sin x}{x^2}$
+\end{problembox}
+
+\begin{problembox}{Задача 4}
+$\displaystyle \lim_{x\to 0} \left(\frac{1}{\cos x}\right)^{\frac{3}{x^2}}$
+\end{problembox}
+
+\begin{problembox}{Задача 5}
+$\displaystyle \lim_{x\to 0} (1 + 2\sin x)^{\operatorname{cotg} x}$
+\end{problembox}
+
+\begin{problembox}{Задача 6}
+$\displaystyle \lim_{x\to 0} \frac{1 - \cos x \cdot \sqrt{\cos 2x}}{x^2}$
+\end{problembox}
+
+\begin{problembox}{Задача 7}
+$\displaystyle \lim_{x\to\infty} \left(\sin \sqrt{x+1} - \sin \sqrt{x}\right)$
+\end{problembox}
+
+\begin{problembox}{Задача 8}
+$\displaystyle \lim_{x\to\infty} x^2 \left(a^{\frac{1}{x}} - a^{\frac{1}{x+1}}\right), \quad a > 0$
+\end{problembox}
+
+\begin{problembox}{Задача 9}
+$\displaystyle \lim_{x\to 0} \frac{\sqrt[3]{1 + x^2} - \sqrt[4]{1 - 2x}}{x + x^2}$
+\end{problembox}
