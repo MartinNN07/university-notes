@@ -1,0 +1,268 @@
+\section{Упражнение - 07 декември 2026 г.}
+
+\begin{problembox}{Задача 1}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{\sin(\sin x) - x\sqrt[3]{1 - x^2}}{x^3} = ?
+\]
+\end{problembox}
+
+\begin{solution}
+Развиваме събираемите в числителя по формулата на Маклорен до $o(x^3)$:
+\begin{align*}
+x\sqrt[3]{1 - x^2} &= x\left(1 - \frac{1}{3}x^2 + o(x^2)\right) = x - \frac{1}{3}x^3 + o(x^3), \\
+\sin(\sin x) &= \sin\left(x - \frac{x^3}{6} + o(x^3)\right) \\
+&= \left(x - \frac{x^3}{6} + o(x^3)\right) - \frac{1}{6}\left(x - \frac{x^3}{6} + o(x^3)\right)^3 + o(x^3) \\
+&= x - \frac{x^3}{6} - \frac{x^3}{6} + o(x^3) = x - \frac{x^3}{3} + o(x^3).
+\end{align*}
+Заместваме в границата:
+\begin{align*}
+\lim_{x \to 0} \frac{\sin(\sin x) - x\sqrt[3]{1 - x^2}}{x^3}
+&= \lim_{x \to 0} \frac{x - \frac{x^3}{3} + o(x^3) - x + \frac{x^3}{3} + o(x^3)}{x^3} \\
+&= \lim_{x \to 0} \frac{o(x^3)}{x^3} = 0.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се развие функцията $f(x) = \operatorname{arctg}(x)$ по Маклорен до $o(x^7)$.
+\end{problembox}
+
+\begin{solution}
+\textbf{1 вариант:} Директно по формулата на Маклорен:
+\[
+f(x) = f(0) + \frac{x f'(0)}{1!} + \frac{x^2 f''(0)}{2!} + \dots + \frac{x^7 f^{(7)}(0)}{7!} + o(x^7).
+\]
+
+\textbf{2 вариант:} Можем вместо $f(x)$ да развием $f'(x)$ в $x = 0$:
+\[
+f'(x) = f'(0) + \frac{f''(0)x}{1!} + \dots + \frac{x^6 f^{(7)}(0)}{6!} + o(x^6).
+\]
+Връзката между развитието на $f(x)$ и $f'(x)$ в $x = 0$ е интегриране. Имаме
+\[
+f'(x) = \frac{1}{1 + x^2}.
+\]
+Като използваме познатото развитие $\dfrac{1}{1 - t} = 1 + t + t^2 + t^3 + o(t^3)$ при $t = -x^2$, получаваме
+\[
+f'(x) = 1 - x^2 + x^4 - x^6 + o(x^6).
+\]
+Интегрираме почленно:
+\[
+f(x) = \int f'(x)\,dx = x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + o(x^7) + C.
+\]
+От условието $f(0) = C = \operatorname{arctg} 0 = 0$ следва
+\[
+f(x) = x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + o(x^7).
+\]
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{4\sqrt[4]{1 - x^2} - 4e^{x^3} + \ln(1 + x^2)}{\operatorname{arctg} x - \sin x}.
+\]
+\end{problembox}
+
+\begin{solution}
+Помощна сметка: $\dbinom{\frac{1}{4}}{2} = \dfrac{\frac{1}{4}\left(-\frac{3}{4}\right)}{2!} = -\dfrac{3}{32}$.
+
+Развиваме отделните функции по Маклорен:
+\begin{align*}
+4\sqrt[4]{1 - x^2} &= 4\left(1 - \frac{x^2}{4} + \binom{\frac{1}{4}}{2}x^4 + o(x^4)\right) = 4 - x^2 - \frac{3}{8}x^4 + o(x^4), \\
+4e^{x^3} &= 4\left(1 + x^3 + o(x^3)\right) = 4 + 4x^3 + o(x^3), \\
+\ln(1 + x^2) &= x^2 - \frac{x^4}{2} + o(x^4), \\
+\operatorname{arctg} x &= x - \frac{x^3}{3} + o(x^3), \\
+\sin x &= x - \frac{x^3}{6} + o(x^3).
+\end{align*}
+Пресмятаме числителя (членовете от степен $x^4$ се поглъщат в $o(x^3)$):
+\begin{align*}
+4\sqrt[4]{1 - x^2} - 4e^{x^3} + \ln(1 + x^2)
+&= 4 - x^2 - \frac{3}{8}x^4 + o(x^4) - 4 - 4x^3 + o(x^3) + x^2 - \frac{x^4}{2} + o(x^4) \\
+&= -4x^3 + o(x^3).
+\end{align*}
+Пресмятаме знаменателя:
+\[
+\operatorname{arctg} x - \sin x = x - \frac{x^3}{3} + o(x^3) - x + \frac{x^3}{6} + o(x^3) = -\frac{x^3}{6} + o(x^3).
+\]
+Следователно търсената граница е:
+\[
+\lim_{x \to 0} \frac{4\sqrt[4]{1 - x^2} - 4e^{x^3} + \ln(1 + x^2)}{\operatorname{arctg} x - \sin x}
+= \lim_{x \to 0} \frac{-4x^3 + o(x^3)}{-\frac{x^3}{6} + o(x^3)} = 24.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 4}
+Да се развие функцията $f(x) = \operatorname{tg} x$ по Маклорен до $o(x^5)$.
+\end{problembox}
+
+\begin{solution}
+Записваме тангенса като частно на $\sin x$ и $\cos x$ и развиваме числителя и знаменателя:
+\begin{align*}
+f(x) = \operatorname{tg} x &= \frac{\sin x}{\cos x}
+= \frac{x - \frac{x^3}{3!} + \frac{x^5}{5!} + o(x^5)}{1 - \frac{x^2}{2!} + \frac{x^4}{4!} + o(x^5)} \\
+&= \left[x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5)\right] \cdot \frac{1}{1 - \left(\frac{x^2}{2} - \frac{x^4}{24} + o(x^5)\right)}.
+\end{align*}
+Използваме развитието $\dfrac{1}{1 - t} = 1 + t + t^2 + o(t^2)$ при $t = \dfrac{x^2}{2} - \dfrac{x^4}{24} + o(x^5)$ (като $t^3 = O(x^6) = o(x^5)$):
+\begin{align*}
+f(x) &= \left[x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5)\right] \cdot \left(1 + \frac{x^2}{2} - \frac{x^4}{24} + o(x^5) + \left(\frac{x^2}{2} - \frac{x^4}{24} + o(x^5)\right)^2 + o(x^5)\right) \\
+&= \left[x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5)\right]\left[1 + \frac{x^2}{2} - \frac{x^4}{24} + \frac{x^4}{4} + o(x^5)\right] \\
+&= \left[x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5)\right]\left[1 + \frac{x^2}{2} + \frac{5}{24}x^4 + o(x^5)\right] \\
+&= x + \frac{x^3}{2} + \frac{5}{24}x^5 - \frac{x^3}{6} - \frac{x^5}{12} + \frac{x^5}{120} + o(x^5) \\
+&= x + \frac{x^3}{3} + \frac{2}{15}x^5 + o(x^5).
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 5}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{\operatorname{tg} x \cdot \operatorname{tg} 2x \cdot \operatorname{tg} 3x - 6x^3}{x^5}.
+\]
+\end{problembox}
+
+\begin{solution}
+Развиваме всеки $\operatorname{tg}$ до $o(x^3)$:
+\begin{align*}
+\operatorname{tg} x &= x + \frac{x^3}{3} + o(x^3), \\
+\operatorname{tg} 2x &= 2x + \frac{8}{3}x^3 + o(x^3), \\
+\operatorname{tg} 3x &= 3x + 9x^3 + o(x^3).
+\end{align*}
+Умножаваме развитията:
+\begin{align*}
+\operatorname{tg} x \operatorname{tg} 2x \operatorname{tg} 3x
+&= \left(x + \frac{x^3}{3} + o(x^3)\right)\left(2x + \frac{8}{3}x^3 + o(x^3)\right)\left(3x + 9x^3 + o(x^3)\right) \\
+&= \left(2x^2 + \frac{10}{3}x^4 + o(x^4)\right)\left(3x + 9x^3 + o(x^3)\right) \\
+&= 6x^3 + 18x^5 + 10x^5 + o(x^5) \\
+&= 6x^3 + 28x^5 + o(x^5).
+\end{align*}
+Заместваме в границата:
+\[
+\lim_{x \to 0} \frac{\operatorname{tg} x \operatorname{tg} 2x \operatorname{tg} 3x - 6x^3}{x^5}
+= \lim_{x \to 0} \frac{6x^3 + 28x^5 + o(x^5) - 6x^3}{x^5} = 28.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 6}
+Да се намери границата:
+\[
+\lim_{x \to 0} \left(\frac{\operatorname{tg} x}{\operatorname{arctg} x}\right)^{\frac{1}{x^2}}.
+\]
+\end{problembox}
+
+\begin{solution}
+Преобразуваме израза чрез експонента и логаритъм, след което прилагаме $\ln(1 + u) \sim u$ при $u \to 0$ (и непрекъснатостта на експоненциалната функция):
+\begin{align*}
+\lim_{x \to 0} \left(\frac{\operatorname{tg} x}{\operatorname{arctg} x}\right)^{\frac{1}{x^2}}
+&= \lim_{x \to 0} e^{\frac{1}{x^2}\ln\left(\frac{\operatorname{tg} x}{\operatorname{arctg} x}\right)}
+= \lim_{x \to 0} e^{\frac{1}{x^2}\ln\left(1 + \frac{\operatorname{tg} x - \operatorname{arctg} x}{\operatorname{arctg} x}\right)} \\
+&= e^{\lim\limits_{x \to 0} \frac{1}{x^2}\cdot\frac{\operatorname{tg} x - \operatorname{arctg} x}{\operatorname{arctg} x}}
+= e^{\lim\limits_{x \to 0} \frac{1}{x^2}\cdot\frac{x + \frac{x^3}{3} + o(x^3) - x + \frac{x^3}{3} + o(x^3)}{x + o(x)}} \\
+&= e^{\lim\limits_{x \to 0} \frac{\frac{2}{3}x^3 + o(x^3)}{x^3 + o(x^3)}}
+= e^{\frac{2}{3}}.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 7}
+Да се развие по Маклорен $f(x) = \arcsin x$ до $o(x^{2n+1})$.
+\end{problembox}
+
+\begin{solution}
+Диференцираме функцията и прилагаме биномното развитие:
+\[
+f'(x) = \frac{1}{\sqrt{1 - x^2}} = (1 - x^2)^{-\frac{1}{2}}
+= \sum_{k=0}^{n} \binom{-\frac{1}{2}}{k} \cdot (-x^2)^k + o(x^{2n}),
+\]
+където $(-x^2)^k = (-1)^k \cdot x^{2k}$. Интегрираме почленно (като отчитаме $f(0) = 0$):
+\[
+f(x) = \int f'(x)\,dx = \sum_{k=0}^{n} \binom{-\frac{1}{2}}{k} \cdot (-1)^k \cdot \frac{x^{2k+1}}{2k+1} + o(x^{2n+1}) + f(0).
+\]
+Опростяваме биномния коефициент (при стандартната конвенция $(-1)!! = 0!! = 1$ равенството важи и за $k = 0$):
+\begin{align*}
+\binom{-\frac{1}{2}}{k}
+&= \frac{\left(-\frac{1}{2}\right)\left(-\frac{3}{2}\right)\left(-\frac{5}{2}\right)\cdots\left(-\frac{2k-1}{2}\right)}{k!} \\
+&= \frac{(-1)^k \cdot \frac{1 \cdot 3 \cdot 5 \cdots (2k-1)}{2^k}}{k!}
+= \frac{(-1)^k (2k-1)!!}{2^k \cdot k!}
+= \frac{(-1)^k (2k-1)!!}{(2k)!!},
+\end{align*}
+тъй като
+\[
+2^k k! = \underbrace{2 \cdots 2}_{k} \cdot \underbrace{1 \cdot 2 \cdots k}_{k} = 2 \cdot 4 \cdots 2k = (2k)!!.
+\]
+Заместваме обратно в развитието на $f(x)$:
+\begin{align*}
+f(x) &= \sum_{k=0}^{n} (-1)^k \cdot \frac{(2k-1)!!}{(2k)!!} \cdot (-1)^k \cdot \frac{x^{2k+1}}{2k+1} + o(x^{2n+1}) \\
+&= \sum_{k=0}^{n} \frac{(2k-1)!!}{(2k)!!} \cdot \frac{x^{2k+1}}{2k+1} + o(x^{2n+1}).
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 8}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{\ln(e^{2x} + \sin x) - 3\arcsin x + \frac{5}{2}x^2}{\sqrt[3]{8 + x^3} - 2}.
+\]
+\end{problembox}
+
+\begin{solution}
+Развиваме отделните изрази по Маклорен до $o(x^3)$:
+\begin{align*}
+\sqrt[3]{8 + x^3} - 2 &= 2\sqrt[3]{1 + \frac{x^3}{8}} - 2 = 2\left(1 + \frac{1}{3}\cdot\frac{x^3}{8} + o(x^3) - 1\right) = \frac{x^3}{12} + o(x^3), \\[4pt]
+3\arcsin x &= 3\left(x + \frac{1}{2}\cdot\frac{x^3}{3} + o(x^3)\right) = 3x + \frac{x^3}{2} + o(x^3).
+\end{align*}
+За $\ln(e^{2x} + \sin x)$ първо развиваме аргумента:
+\begin{align*}
+\ln(e^{2x} + \sin x)
+&= \ln\left(1 + 2x + \frac{4x^2}{2} + \frac{8x^3}{6} + o(x^3) + x - \frac{x^3}{6} + o(x^3)\right) \\
+&= \ln\left(1 + \left(3x + 2x^2 + \frac{7x^3}{6} + o(x^3)\right)\right) \\
+&= 3x + 2x^2 + \frac{7x^3}{6} + o(x^3)
+   - \frac{1}{2}\left[3x + 2x^2 + \frac{7x^3}{6} + o(x^3)\right]^2 \\
+&\quad + \frac{1}{3}\left[3x + 2x^2 + \frac{7x^3}{6} + o(x^3)\right]^3 + o(x^3) \\
+&= 3x + 2x^2 + \frac{7x^3}{6} - \frac{1}{2}\left[9x^2 + 2 \cdot 3x \cdot 2x^2 + o(x^3)\right] + \frac{1}{3}\left[27x^3 + o(x^3)\right] + o(x^3) \\
+&= 3x + 2x^2 + \frac{7x^3}{6} - \frac{9x^2}{2} - 6x^3 + 9x^3 + o(x^3) \\
+&= 3x - \frac{5x^2}{2} + \frac{25x^3}{6} + o(x^3).
+\end{align*}
+Заместваме в границата:
+\begin{align*}
+\lim_{x \to 0} \frac{\ln(e^{2x} + \sin x) - 3\arcsin x + \frac{5}{2}x^2}{\sqrt[3]{8 + x^3} - 2}
+&= \lim_{x \to 0} \frac{3x - \frac{5x^2}{2} + \frac{25x^3}{6} - 3x - \frac{x^3}{2} + \frac{5}{2}x^2 + o(x^3)}{\frac{x^3}{12} + o(x^3)} \\
+&= \lim_{x \to 0} \frac{\frac{22}{6}x^3 + o(x^3)}{\frac{1}{12}x^3 + o(x^3)} = 44.
+\end{align*}
+\end{solution}
+
+\begin{problembox}{Задача 9}
+Да се намери границата:
+\[
+\lim_{x \to 0} \frac{\sin 2x + 2\operatorname{arctg} 3x + 3x^2}{\ln(1 + 3x + \sin^2 x) + xe^x}.
+\]
+\end{problembox}
+
+\begin{solution}
+Развиваме събираемите в числителя и знаменателя до $o(x^2)$:
+\begin{align*}
+\sin 2x &= 2x + o(x^2), \\
+2\operatorname{arctg} 3x &= 6x + o(x^2), \\
+\sin 2x + 2\operatorname{arctg} 3x + 3x^2 &= 8x + 3x^2 + o(x^2).
+\end{align*}
+За знаменателя:
+\begin{align*}
+\ln(1 + 3x + \sin^2 x) &= \ln(1 + 3x + x^2 + o(x^2)) \\
+&= 3x + x^2 + o(x^2) - \frac{1}{2}\left(3x + x^2 + o(x^2)\right)^2 + o(x^2) \\
+&= 3x + x^2 - \frac{9x^2}{2} + o(x^2) = 3x - \frac{7}{2}x^2 + o(x^2), \\
+xe^x &= x(1 + x + o(x)) = x + x^2 + o(x^2), \\
+\ln(1 + 3x + \sin^2 x) + xe^x &= 4x - \frac{5}{2}x^2 + o(x^2).
+\end{align*}
+Тогава (като членовете от втора степен се поглъщат в $o(x)$):
+\[
+\lim_{x \to 0} \frac{\sin 2x + 2\operatorname{arctg} 3x + 3x^2}{\ln(1 + 3x + \sin^2 x) + xe^x}
+= \lim_{x \to 0} \frac{8x + 3x^2 + o(x^2)}{4x - \frac{5}{2}x^2 + o(x^2)}
+= \lim_{x \to 0} \frac{8x + o(x)}{4x + o(x)} = \frac{8}{4} = 2.
+\]
+\end{solution}
+
+\begin{problembox}{За домашно}
+\begin{enumerate}
+\item $\displaystyle \lim_{x \to 0} \frac{\sqrt[5]{1 + 10x} - \sqrt[3]{1 + 3x}}{\arcsin(3x + x^2) - \sin(2x + x^3)}$
+\item $\displaystyle \lim_{x \to 0} \frac{\cos(xe^x) - \cos(xe^{-x}) + 2x^3}{x^5}$
+\item $\displaystyle \lim_{x \to 0} \left(\frac{\sin x}{x}\right)^{\frac{5}{x^2}}$
+\item $\displaystyle \lim_{x \to 0} \left(\frac{\operatorname{arctg} x}{x}\right)^{\frac{\arcsin x}{x^3}}$
+\item Да се развие по Маклорен $f(x) = e^{x\cos x}$ до $o(x^4)$.
+\item Да се развие по Маклорен $f(x) = \cos\!\left(\frac{\pi}{2}\cos x\right)$ до $o(x^2)$.
+\end{enumerate}
+\end{problembox}
