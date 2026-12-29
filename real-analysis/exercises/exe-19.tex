@@ -1,0 +1,396 @@
+\section{Упражнение - 21 декември 2026 г.}
+
+\begin{problembox}{Задача 1}
+Да се изследва функцията:
+\[
+  f(x) = \cos x - \ln(\cos x).
+\]
+\end{problembox}
+
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{Дефиниционно множество (ДМ):}
+  \[
+    \cos x > 0 \iff x_0 \in \left(-\frac{\pi}{2}; \frac{\pi}{2}\right) \implies x \in \left(-\frac{\pi}{2} + 2k\pi;\, \frac{\pi}{2} + 2k\pi\right), \quad k \in \mathbb{Z}.
+  \]
+
+  \item \textbf{Четност и периодичност:}
+  \[
+    f(-x) = \cos(-x) - \ln(\cos(-x)) = \cos x - \ln(\cos x) = f(x) \implies f \text{ е четна.}
+  \]
+  Също така:
+  \[
+    f(x + 2\pi) = \cos(x + 2\pi) - \ln(\cos(x + 2\pi)) = \cos x - \ln(\cos x) = f(x) \implies f \text{ има период } 2\pi.
+  \]
+  Заради периодичността на $f$ ще я изследваме в интервала $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$.
+
+  \item \textbf{Граници и асимптоти:}
+  \[
+    \lim_{\substack{x \to -\frac{\pi}{2} \\ x > -\frac{\pi}{2}}} \bigl(\cos x - \ln(\cos x)\bigr) = +\infty, \qquad
+    \lim_{\substack{x \to \frac{\pi}{2} \\ x < \frac{\pi}{2}}} \bigl(\cos x - \ln(\cos x)\bigr) = +\infty
+  \]
+  (понеже $\cos x \to 0^+$ и $\ln(\cos x) \to -\infty$). Следователно $x = -\frac{\pi}{2}$ и $x = \frac{\pi}{2}$ са вертикални асимптоти.
+
+  Границата $\lim_{x \to \pm\infty} \frac{\cos x - \ln(\cos x)}{x}$ не съществува, следователно функцията няма наклонени и хоризонтални асимптоти.
+
+  \item \textbf{Първа производна и монотонност:}
+  \[
+    f'(x) = -\sin x + \frac{\sin x}{\cos x} = \operatorname{tg} x - \sin x.
+  \]
+  За $x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$:
+  \[
+    f'(x) = 0 \iff \frac{\sin x}{\cos x} - \sin x = 0 \iff \sin x \left(\frac{1 - \cos x}{\cos x}\right) = 0.
+  \]
+  Тъй като $\frac{1 - \cos x}{\cos x} \ge 0$ за $x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, имаме:
+  \[
+    \sin x = 0 \implies x = 0, \qquad \frac{1 - \cos x}{\cos x} = 0 \implies \cos x = 1 \implies x = 0.
+  \]
+  \begin{center}
+  \begin{tikzpicture}
+    \draw (-2.5,0) -- (2.5,0);
+    \draw (0,0.12) -- (0,-0.12) node[below] {$0$};
+    \node[above] at (-1.25,0.05) {$-$};
+    \node[above] at (1.25,0.05) {$+$};
+    \node[above] at (-1.25,0.5) {$\searrow$};
+    \node[above] at (1.25,0.5) {$\nearrow$};
+  \end{tikzpicture}
+  \end{center}
+  Следователно $f \searrow$ в $x \in \left(-\frac{\pi}{2}, 0\right)$ и $f \nearrow$ в $x \in \left(0, \frac{\pi}{2}\right)$.
+  Функцията има локален минимум в $x = 0$: $f_{\min}(0) = 1$.
+
+  \item \textbf{Втора производна и изпъкналост:}
+  \[
+    f''(x) = \frac{1}{\cos^2 x} - \cos x = \frac{1 - \cos^3 x}{\cos^2 x} \ge 0, \quad \forall x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right).
+  \]
+  Следователно $f$ е изпъкнала в $x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ и няма инфлексни точки.
+\end{enumerate}
+
+\textbf{Таблица на изменение:}
+\[
+\renewcommand{\arraystretch}{1.4}
+\begin{array}{c|ccccccccc}
+  x & -\infty & & -\frac{\pi}{2} & & 0 & & \frac{\pi}{2} & & +\infty \\ \hline
+  f & & & \big\vert\, {+\infty} & \smile \searrow & 1 & \smile \nearrow & {+\infty}\, \big\vert & & \\
+  f' & & & \big\vert & - & 0 & + & \big\vert & & \\
+  f'' & & & \big\vert & + & + & + & \big\vert & &
+\end{array}
+\]
+
+\textbf{Графика} (период $2\pi$, симетрична спрямо $Oy$):
+\begin{center}
+\begin{tikzpicture}[xscale=0.75, yscale=0.65]
+  \draw[->] (-8.3,0) -- (8.3,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,4.2) node[above] {$y$};
+  \foreach \x/\lbl in {-7.854/{-\frac{5\pi}{2}}, -4.712/{-\frac{3\pi}{2}}, -1.571/{-\frac{\pi}{2}}, 1.571/{\frac{\pi}{2}}, 4.712/{\frac{3\pi}{2}}, 7.854/{\frac{5\pi}{2}}} {
+    \draw[dashed, gray] (\x,-0.3) -- (\x,4.0);
+    \node[below, font=\scriptsize] at (\x,0) {$\lbl$};
+  }
+  \node[below, font=\scriptsize] at (-6.283,0) {$-2\pi$};
+  \node[below, font=\scriptsize] at (6.283,0) {$2\pi$};
+  \node[below left, font=\scriptsize] at (0,0) {$0$};
+  \node[left, font=\scriptsize] at (0,1) {$1$};
+  \draw (0.08,1) -- (-0.08,1);
+  \draw[thick, domain=-7.80:-4.76, samples=50] plot (\x, {cos(\x r) - ln(cos(\x r))});
+  \draw[thick, domain=-1.52:1.52, samples=50] plot (\x, {cos(\x r) - ln(cos(\x r))});
+  \draw[thick, domain=4.76:7.80, samples=50] plot (\x, {cos(\x r) - ln(cos(\x r))});
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се изследва функцията:
+\[
+  f(x) = (x - 1)\sqrt{|x^2 - 1|}.
+\]
+\end{problembox}
+
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{ДМ:} $x \in \mathbb{R}$.
+
+  \item \textbf{Четност и периодичност:}
+  $f$ не е периодична.
+  \[
+    f(-x) = (-x - 1)\sqrt{|x^2 - 1|} \implies f \text{ е нито четна, нито нечетна.}
+  \]
+
+  \item \textbf{Асимптоти:}
+  Няма вертикални асимптоти. Тъй като $x^2 - 1 \ge 0 \iff x \in (-\infty, -1] \cup [1, \infty)$, за $x \to \pm\infty$ имаме:
+  \[
+    \lim_{x \to \pm\infty} \frac{f(x)}{x} = \lim_{x \to \pm\infty} \frac{(x - 1)\sqrt{x^2 - 1}}{x} = \lim_{x \to \pm\infty} \frac{x|x|\left(1 - \frac{1}{x}\right)\sqrt{1 - \frac{1}{x^2}}}{x} = \lim_{x \to \pm\infty} |x|\left(1 - \frac{1}{x}\right)\sqrt{1 - \frac{1}{x^2}} = +\infty.
+  \]
+  Следователно няма наклонени и хоризонтални асимптоти.
+
+  \item \textbf{Първа производна и монотонност:}
+  Разписваме функцията по интервали:
+  \[
+    f(x) =
+    \begin{cases}
+      (x - 1)\sqrt{x^2 - 1}, & x \in (-\infty, -1] \cup [1, \infty), \\
+      (x - 1)\sqrt{1 - x^2}, & x \in (-1, 1).
+    \end{cases}
+  \]
+
+  \textit{1 сл.)} $x \in (-\infty, -1) \cup (1, \infty)$:
+  \[
+    f'(x) = \sqrt{x^2 - 1} + (x - 1)\frac{2x}{2\sqrt{x^2 - 1}} = \frac{x^2 - 1 + x^2 - x}{\sqrt{x^2 - 1}} = \frac{2x^2 - x - 1}{\sqrt{x^2 - 1}} = \frac{2\left(x + \frac{1}{2}\right)(x - 1)}{\sqrt{x^2 - 1}}.
+  \]
+  \begin{center}
+  \begin{tikzpicture}
+    \draw (-3,0) -- (3,0);
+    \draw (-1.5,0.12) -- (-1.5,-0.12) node[below] {$-1$};
+    \draw (1.5,0.12) -- (1.5,-0.12) node[below] {$1$};
+    \node[above] at (-2.25,0.05) {$+$};
+    \node[above] at (2.25,0.05) {$+$};
+  \end{tikzpicture}
+  \end{center}
+  В този случай $f'(x) > 0$ за $x \in (-\infty, -1) \cup (1, \infty)$.
+
+  \textit{2 сл.)} $x \in (-1, 1)$:
+  \[
+    f'(x) = \sqrt{1 - x^2} - (x - 1)\frac{2x}{2\sqrt{1 - x^2}} = \frac{-2x^2 + x + 1}{\sqrt{1 - x^2}} = -\frac{2\left(x + \frac{1}{2}\right)(x - 1)}{\sqrt{1 - x^2}} = \frac{2\left(x + \frac{1}{2}\right)\sqrt{1 - x}}{\sqrt{1 + x}}.
+  \]
+  \begin{center}
+  \begin{tikzpicture}
+    \draw (-2.5,0) -- (2.5,0);
+    \draw (-1.5,0.12) -- (-1.5,-0.12) node[below] {$-1$};
+    \draw (-0.5,0.12) -- (-0.5,-0.12) node[below] {$-\frac{1}{2}$};
+    \draw (1.5,0.12) -- (1.5,-0.12) node[below] {$1$};
+    \node[above] at (-1.0,0.05) {$-$};
+    \node[above] at (0.5,0.05) {$+$};
+  \end{tikzpicture}
+  \end{center}
+  При $x \to -1^-$ имаме $f'(x) \to +\infty$, а при $x \to -1^+$ имаме $f'(x) \to -\infty$, следователно $f$ не е диференцируема в $x = -1$ (в $x = 1$ имаме $f'(1) = 0$).
+
+  \textit{Обединяваме двата случая:}
+  \begin{center}
+  \begin{tikzpicture}
+    \draw (-3.2,0) -- (3.2,0);
+    \draw (-1.5,0.12) -- (-1.5,-0.12) node[below] {$-1$};
+    \draw (-0.3,0.12) -- (-0.3,-0.12) node[below] {$-\frac{1}{2}$};
+    \draw (1.5,0.12) -- (1.5,-0.12) node[below] {$1$};
+    \node[above] at (-2.35,0.05) {$+$};
+    \node[above] at (-0.9,0.05) {$-$};
+    \node[above] at (0.6,0.05) {$+$};
+    \node[above] at (2.35,0.05) {$+$};
+    \node[above] at (-2.35,0.5) {$\nearrow$};
+    \node[above] at (-0.9,0.5) {$\searrow$};
+    \node[above] at (0.6,0.5) {$\nearrow$};
+    \node[above] at (2.35,0.5) {$\nearrow$};
+    \node[above, font=\scriptsize] at (-1.5,0.9) {лок. макс.};
+    \node[above, font=\scriptsize] at (-0.3,0.9) {лок. мин.};
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item $f \nearrow$ в $x \in (-\infty, -1) \cup \left(-\frac{1}{2}, 1\right) \cup (1, \infty)$;
+    \item $f \searrow$ в $x \in \left(-1, -\frac{1}{2}\right)$;
+    \item Лок. макс. в $x = -1$: $f(-1) = 0$;
+    \item Лок. мин. в $x = -\frac{1}{2}$: $f\left(-\frac{1}{2}\right) = \left(-\frac{1}{2} - 1\right)\sqrt{\left|\left(-\frac{1}{2}\right)^2 - 1\right|} = -\frac{3}{2}\sqrt{\frac{3}{4}} = -\frac{3\sqrt{3}}{4}$.
+  \end{itemize}
+
+  \item \textbf{Втора производна и изпъкналост:}
+  За $x \in (-\infty, -1) \cup (1, \infty)$:
+  \begin{align*}
+    f''(x) &= \frac{(4x - 1)\sqrt{x^2 - 1} - (2x^2 - x - 1)\dfrac{2x}{2\sqrt{x^2 - 1}}}{x^2 - 1} = \frac{(4x - 1)(x^2 - 1) - (2x^2 - x - 1)x}{(x^2 - 1)^{3/2}} \\
+           &= \frac{4x^3 - x^2 - 4x + 1 - 2x^3 + x^2 + x}{(x^2 - 1)^{3/2}} = \frac{2x^3 - 3x + 1}{(x^2 - 1)^{3/2}} = \frac{2(x - 1)\left(x - \frac{-1 - \sqrt{3}}{2}\right)\left(x - \frac{-1 + \sqrt{3}}{2}\right)}{(x^2 - 1)^{3/2}}.
+  \end{align*}
+  Аналогично за $x \in (-1, 1)$ получаваме същия числител върху $(1 - x^2)^{3/2}$, следователно за $x \in \mathbb{R} \setminus \{-1, 1\}$:
+  \[
+    f''(x) = \frac{2x^3 - 3x + 1}{|x^2 - 1|^{3/2}} = \frac{2(x - 1)\left(x - \frac{-1 - \sqrt{3}}{2}\right)\left(x - \frac{-1 + \sqrt{3}}{2}\right)}{|x^2 - 1|^{3/2}}.
+  \]
+  \begin{center}
+  \begin{tikzpicture}
+    \draw (-4.0,0) -- (4.0,0);
+    \draw (-2.5,0.12) -- (-2.5,-0.12) node[below] {$\frac{-1-\sqrt{3}}{2}$};
+    \draw (-0.9,0.12) -- (-0.9,-0.12) node[below] {$-1$};
+    \draw (0.7,0.12) -- (0.7,-0.12) node[below] {$\frac{-1+\sqrt{3}}{2}$};
+    \draw (2.3,0.12) -- (2.3,-0.12) node[below] {$1$};
+    \node[above] at (-3.25,0.05) {$-$};
+    \node[above] at (-1.7,0.05) {$+$};
+    \node[above] at (-0.1,0.05) {$+$};
+    \node[above] at (1.5,0.05) {$-$};
+    \node[above] at (3.15,0.05) {$+$};
+    \node[above] at (-3.25,0.5) {$\frown$};
+    \node[above] at (-1.7,0.5) {$\smile$};
+    \node[above] at (-0.1,0.5) {$\smile$};
+    \node[above] at (1.5,0.5) {$\frown$};
+    \node[above] at (3.15,0.5) {$\smile$};
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item $f$ е вдлъбната за $x \in \left(-\infty, \frac{-1 - \sqrt{3}}{2}\right) \cup \left(\frac{-1 + \sqrt{3}}{2}, 1\right)$;
+    \item $f$ е изпъкнала за $x \in \left(\frac{-1 - \sqrt{3}}{2}, -1\right) \cup \left(-1, \frac{-1 + \sqrt{3}}{2}\right) \cup (1, \infty)$;
+    \item Инфлексни точки: при $x_1 = \frac{-1 - \sqrt{3}}{2}$, $x_2 = \frac{-1 + \sqrt{3}}{2}$ и $x_3 = 1$ ($f(1) = 0$).
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Графика:}
+\begin{center}
+\begin{tikzpicture}[xscale=1.2, yscale=0.7]
+  \draw[->] (-2.2,0) -- (2.8,0) node[right] {$x$};
+  \draw[->] (0,-3.5) -- (0,3.8) node[above] {$y$};
+  \draw[thick, domain=-1.65:-1, samples=40] plot (\x, {(\x-1)*sqrt(abs(\x*\x-1))});
+  \draw[thick, domain=-1:1, samples=60] plot (\x, {(\x-1)*sqrt(abs(\x*\x-1))});
+  \draw[thick, domain=1:2.45, samples=40] plot (\x, {(\x-1)*sqrt(abs(\x*\x-1))});
+  \fill (-1,0) circle (1.8pt) node[below left, font=\scriptsize] {$-1$};
+  \fill (-0.5,-1.299) circle (1.8pt);
+  \draw[dashed, gray] (-0.5,0) node[above, black, font=\scriptsize] {$-\frac{1}{2}$} -- (-0.5,-1.299) -- (0,-1.299) node[right, black, font=\scriptsize] {$-\frac{3\sqrt{3}}{4}$};
+  \fill (1,0) circle (1.8pt) node[below right, font=\scriptsize] {$1$};
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се изследва функцията:
+\[
+  f(x) = \frac{1}{2}x - \arcsin\left(\frac{2x}{1 + x^2}\right).
+\]
+\end{problembox}
+
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{ДМ:}
+  \[
+    -1 \le \frac{2x}{1 + x^2} \le 1 \quad \Big/\cdot (1 + x^2) > 0
+  \]
+  \[
+    -1 - x^2 \le 2x \le 1 + x^2 \quad \Big/- 2x
+  \]
+  \[
+    -(x^2 + 2x + 1) \le 0 \le x^2 - 2x + 1 \iff -(x + 1)^2 \le 0 \le (x - 1)^2.
+  \]
+  Понеже $(x - 1)^2 \ge 0$ и $(x + 1)^2 \ge 0$ за всяко $x \in \mathbb{R}$, то ДМ: $x \in \mathbb{R}$.
+
+  \item \textbf{Четност и периодичност:}
+  $f$ не е периодична.
+  \[
+    f(-x) = -\frac{1}{2}x - \arcsin\left(\frac{-2x}{1 + x^2}\right) = -\frac{1}{2}x + \arcsin\left(\frac{2x}{1 + x^2}\right) = -f(x) \implies f \text{ е нечетна.}
+  \]
+
+  \item \textbf{Асимптоти:}
+  Няма вертикални асимптоти.
+  \[
+    k = \lim_{x \to \pm\infty} \frac{f(x)}{x} = \lim_{x \to \pm\infty} \frac{\frac{1}{2}x - \arcsin\left(\frac{2x}{1 + x^2}\right)}{x} = \frac{1}{2},
+  \]
+  \[
+    n = \lim_{x \to \pm\infty} \bigl(f(x) - kx\bigr) = \lim_{x \to \pm\infty} \left(\frac{1}{2}x - \arcsin\left(\frac{2x}{1 + x^2}\right) - \frac{1}{2}x\right) = 0.
+  \]
+  Следователно $y = \frac{1}{2}x$ е наклонена асимптота при $x \to \pm\infty$.
+
+  \item \textbf{Първа производна и монотонност:}
+  \begin{align*}
+    f'(x) &= \frac{1}{2} - \frac{1}{\sqrt{1 - \left(\frac{2x}{1 + x^2}\right)^2}} \cdot \frac{2(1 + x^2) - 2x \cdot 2x}{(1 + x^2)^2} \\
+          &= \frac{1}{2} - \frac{1 + x^2}{\sqrt{(1 + x^2)^2 - 4x^2}} \cdot \frac{-2x^2 + 2}{(1 + x^2)^2} \\
+          &= \frac{1}{2} + \frac{2(x^2 - 1)}{\sqrt{(x^2 - 1)^2}\,(1 + x^2)} = \frac{1}{2} + \frac{2(x^2 - 1)}{|x^2 - 1|(1 + x^2)} \quad (x \ne \pm 1).
+  \end{align*}
+
+  \textit{1 сл.)} $x^2 - 1 > 0 \iff x \in (-\infty, -1) \cup (1, \infty) \implies |x^2 - 1| = x^2 - 1$:
+  \[
+    f'(x) = \frac{1}{2} + \frac{2(x^2 - 1)}{(x^2 - 1)(1 + x^2)} = \frac{1}{2} + \frac{2}{1 + x^2} > 0, \quad \forall x \in (-\infty, -1) \cup (1, \infty).
+  \]
+
+  \textit{2 сл.)} $x^2 - 1 < 0 \iff x \in (-1, 1) \implies |x^2 - 1| = 1 - x^2$:
+  \[
+    f'(x) = \frac{1}{2} - \frac{2(x^2 - 1)}{(x^2 - 1)(1 + x^2)} = \frac{1}{2} - \frac{2}{1 + x^2} = \frac{x^2 + 1 - 4}{2(1 + x^2)} = \frac{x^2 - 3}{2(1 + x^2)} < 0, \quad \forall x \in (-1, 1).
+  \]
+
+  \textit{Обединяваме двата случая:}
+  \begin{center}
+  \begin{tikzpicture}
+    \draw (-3.0,0) -- (3.0,0);
+    \draw (-1.2,0.12) -- (-1.2,-0.12) node[below] {$-1$};
+    \draw (1.2,0.12) -- (1.2,-0.12) node[below] {$1$};
+    \node[above] at (-2.1,0.05) {$+$};
+    \node[above] at (0,0.05) {$-$};
+    \node[above] at (2.1,0.05) {$+$};
+    \node[above] at (-2.1,0.5) {$\nearrow$};
+    \node[above] at (0,0.5) {$\searrow$};
+    \node[above] at (2.1,0.5) {$\nearrow$};
+    \node[above, font=\scriptsize] at (-1.2,0.9) {лок. макс.};
+    \node[above, font=\scriptsize] at (1.2,0.9) {лок. мин.};
+  \end{tikzpicture}
+  \end{center}
+  $f$ не е диференцируема в $x = -1$ и $x = 1$.
+  \begin{itemize}
+    \item Лок. макс. в $x = -1$: $f(-1) = -\frac{1}{2} - \arcsin\left(\frac{-2}{2}\right) = -\frac{1}{2} + \frac{\pi}{2} = \frac{\pi}{2} - \frac{1}{2}$;
+    \item Лок. мин. в $x = 1$: $f(1) = \frac{1}{2} - \frac{\pi}{2}$.
+  \end{itemize}
+
+  \item \textbf{Втора производна и изпъкналост:}
+  За $x \in (-\infty, -1) \cup (1, \infty)$:
+  \[
+    f'(x) = \frac{1}{2} + \frac{2}{1 + x^2} \implies f''(x) = -\frac{4x}{(1 + x^2)^2}.
+  \]
+  За $x \in (-1, 1)$:
+  \[
+    f'(x) = \frac{1}{2} - \frac{2}{1 + x^2} \implies f''(x) = \frac{4x}{(1 + x^2)^2}.
+  \]
+
+  \textit{Обединяваме:}
+  \begin{center}
+  \begin{tikzpicture}
+    \draw (-3.2,0) -- (3.2,0);
+    \draw (-1.4,0.12) -- (-1.4,-0.12) node[below] {$-1$};
+    \draw (0,0.12) -- (0,-0.12) node[below] {$0$};
+    \draw (1.4,0.12) -- (1.4,-0.12) node[below] {$1$};
+    \node[above] at (-2.3,0.05) {$+$};
+    \node[above] at (-0.7,0.05) {$-$};
+    \node[above] at (0.7,0.05) {$+$};
+    \node[above] at (2.3,0.05) {$-$};
+    \node[above] at (-2.3,0.5) {$\smile$};
+    \node[above] at (-0.7,0.5) {$\frown$};
+    \node[above] at (0.7,0.5) {$\smile$};
+    \node[above] at (2.3,0.5) {$\frown$};
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item $f$ е изпъкнала за $x \in (-\infty, -1) \cup (0, 1)$;
+    \item $f$ е вдлъбната за $x \in (-1, 0) \cup (1, \infty)$;
+    \item Инфлексни точки (точки на смяна на изпъкналостта): $x = -1$ ($f(-1) = \frac{\pi}{2} - \frac{1}{2}$), $x = 0$ ($f(0) = 0$) и $x = 1$ ($f(1) = \frac{1}{2} - \frac{\pi}{2}$).
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Таблица на изменение:}
+\[
+\renewcommand{\arraystretch}{1.4}
+\begin{array}{c|ccccccccc}
+  x & -\infty & & -1 & & 0 & & 1 & & +\infty \\ \hline
+  f & & \smile \nearrow & \frac{\pi}{2} - \frac{1}{2} & \frown \searrow & 0 & \smile \searrow & \frac{1}{2} - \frac{\pi}{2} & \frown \nearrow & \\
+  f' & & + & \big\vert & - & - & - & \big\vert & + & \\
+  f'' & & + & \big\vert & - & 0 & + & \big\vert & - &
+\end{array}
+\]
+
+\textbf{Графика} (с наклонена асимптота $y = \frac{1}{2}x$):
+\begin{center}
+\begin{tikzpicture}[xscale=1.0, yscale=1.0]
+  \draw[->] (-4.2,0) -- (4.2,0) node[right] {$x$};
+  \draw[->] (0,-2.3) -- (0,2.3) node[above] {$y$};
+  \draw[dashed, red] (-4,-2) -- (4,2);
+  \draw[thick, domain=-3.8:-1, samples=40] plot (\x, {0.5*\x + pi + 2*atan(\x)*pi/180});
+  \draw[thick, domain=-1:1, samples=50] plot (\x, {0.5*\x - 2*atan(\x)*pi/180});
+  \draw[thick, domain=1:3.8, samples=40] plot (\x, {0.5*\x - pi + 2*atan(\x)*pi/180});
+  \fill (-1,1.0708) circle (1.8pt);
+  \draw[dashed, gray] (-1,0) node[below, black, font=\scriptsize] {$-1$} -- (-1,1.0708) -- (0,1.0708) node[right, black, font=\scriptsize] {$\frac{\pi}{2}-\frac{1}{2}$};
+  \fill (1,-1.0708) circle (1.8pt);
+  \draw[dashed, gray] (1,0) node[above, black, font=\scriptsize] {$1$} -- (1,-1.0708) -- (0,-1.0708) node[left, black, font=\scriptsize] {$\frac{1}{2}-\frac{\pi}{2}$};
+  \node[below left, font=\scriptsize] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\subsection*{За домашно}
+
+\begin{problembox}{Задача за домашно 1}
+Да се изследва функцията:
+\[
+  f(x) = \frac{|x^3|}{x^2 - 3x - 4}.
+\]
+\end{problembox}
+
+\begin{problembox}{Задача за домашно 2}
+Да се изследва функцията:
+\[
+  f(x) = \frac{\sqrt{|x + 1|}}{4 - x^2}.
+\]
+\end{problembox}
