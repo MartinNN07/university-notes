@@ -1,0 +1,339 @@
+\section{Упражнение - 15 декември 2026 г.}
+
+\begin{problembox}{Задача 1}
+Да се намерят локалните екстремуми на функцията $f(x) = x^2 - x^4$.
+\end{problembox}
+
+\begin{solution}
+Намираме първата производна:
+\[
+f'(x) = 2x - 4x^3 = 2x(1 - 2x^2) = 2x(1 - \sqrt{2}x)(1 + \sqrt{2}x).
+\]
+Критичните точки определяме от $f'(x) = 0$:
+\[
+f'(x) = 0 \iff x_1 = 0, \quad x_2 = -\frac{1}{\sqrt{2}}, \quad x_3 = \frac{1}{\sqrt{2}}.
+\]
+Изследваме знака на $f'(x)$ и монотонността на $f(x)$:
+\[
+\begin{array}{c|ccccccc}
+x & (-\infty, -\frac{1}{\sqrt{2}}) & -\frac{1}{\sqrt{2}} & (-\frac{1}{\sqrt{2}}, 0) & 0 & (0, \frac{1}{\sqrt{2}}) & \frac{1}{\sqrt{2}} & (\frac{1}{\sqrt{2}}, +\infty) \\
+\hline
+f'(x) & + & 0 & - & 0 & + & 0 & - \\
+f(x) & \nearrow & \text{лок. макс.} & \searrow & \text{лок. мин.} & \nearrow & \text{лок. макс.} & \searrow
+\end{array}
+\]
+Стойностите на локалните екстремуми са:
+\[
+f_{\min}(0) = 0, \qquad f_{\max}\left(\pm\frac{1}{\sqrt{2}}\right) = \frac{1}{4}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 2}
+Да се намерят локалните екстремуми на функцията $f(x) = (x - 1)\sqrt[3]{x^2}$.
+\end{problembox}
+
+\begin{solution}
+Дефиниционното множество на $f$ е $\mathbb{R}$. Намираме първата производна:
+\[
+f'(x) = x^{\frac{2}{3}} + \frac{2}{3}(x - 1)x^{-\frac{1}{3}} = x^{\frac{2}{3}} + \frac{2x - 2}{3x^{\frac{1}{3}}} = \frac{5x - 2}{3\sqrt[3]{x}}.
+\]
+За нулите на производната получаваме:
+\[
+f'(x) = 0 \iff x = \frac{2}{5}.
+\]
+Дефиниционното множество на $f'$ е $x \in (-\infty, 0) \cup (0, \infty)$, следователно $f$ не е диференцируема в $x = 0$. Изследваме знака на $f'(x)$:
+\[
+\begin{array}{c|ccccc}
+x & (-\infty, 0) & 0 & (0, \frac{2}{5}) & \frac{2}{5} & (\frac{2}{5}, +\infty) \\
+\hline
+f'(x) & + & \nexists & - & 0 & + \\
+f(x) & \nearrow & \text{лок. макс.} & \searrow & \text{лок. мин.} & \nearrow
+\end{array}
+\]
+Следователно:
+\[
+f_{\max} = f(0) = 0, \qquad f_{\min} = f\left(\frac{2}{5}\right) = -\frac{3}{5}\sqrt[3]{\frac{4}{25}}.
+\]
+\end{solution}
+
+\begin{problembox}{Задача 3}
+Да се намерят локалните екстремуми на функцията $f(x) = (9|x^2 - x| - 2)e^{2x}$ и да се изследва дали $f(x)$ има НГС и НМС.
+\end{problembox}
+
+\begin{solution}
+Разкриваме модула, като разглеждаме два случая:
+
+\textbf{1 сл.)} $x^2 - x \ge 0 \iff x(x - 1) \ge 0 \iff x \in (-\infty, 0] \cup [1, \infty)$.
+
+Тогава $f(x) = \bigl(9(x^2 - x) - 2\bigr)e^{2x}$. За $x \in (-\infty, 0) \cup (1, \infty)$ имаме:
+\[
+f'(x) = (18x - 9)e^{2x} + 2\bigl(9(x^2 - x) - 2\bigr)e^{2x} = e^{2x}\bigl(18x - 9 + 18x^2 - 18x - 4\bigr) = e^{2x}(18x^2 - 13).
+\]
+Тъй като $e^{2x} > 0$ за $\forall x \in \mathbb{R}$, то:
+\[
+f'(x) = 0 \iff 18x^2 - 13 = 0 \iff x = \pm\sqrt{\frac{13}{18}}.
+\]
+Забелязваме, че $x = \sqrt{\frac{13}{18}} \notin (-\infty, 0] \cup [1, \infty)$, тъй като $0 < \sqrt{\frac{13}{18}} < 1$. В областта на първия случай остава само $x = -\sqrt{\frac{13}{18}}$, където $f'$ сменя знака си от $+$ на $-$, следователно $x = -\sqrt{\frac{13}{18}}$ е точка на локален максимум.
+
+\textbf{2 сл.)} $x^2 - x < 0 \iff x \in (0, 1)$.
+
+Тогава $f(x) = \bigl(-9(x^2 - x) - 2\bigr)e^{2x} = (-9x^2 + 9x - 2)e^{2x}$. Диференцираме:
+\[
+f'(x) = (-18x + 9)e^{2x} + 2(-9x^2 + 9x - 2)e^{2x} = e^{2x}(-18x + 9 - 18x^2 + 18x - 4) = e^{2x}(5 - 18x^2).
+\]
+От $f'(x) = 0 \iff 5 - 18x^2 = 0 \implies x = \pm\sqrt{\frac{5}{18}}$. Тъй като $x = -\sqrt{\frac{5}{18}} \notin (0, 1)$, остава само $x = \sqrt{\frac{5}{18}} \in (0, 1)$, където $f'$ сменя знака си от $+$ на $-$, следователно $x = \sqrt{\frac{5}{18}}$ е точка на локален максимум.
+
+\textbf{Обединяваме двата случая:}
+\[
+\begin{array}{c|ccccccccc}
+x & (-\infty, -\sqrt{\frac{13}{18}}) & -\sqrt{\frac{13}{18}} & (-\sqrt{\frac{13}{18}}, 0) & 0 & (0, \sqrt{\frac{5}{18}}) & \sqrt{\frac{5}{18}} & (\sqrt{\frac{5}{18}}, 1) & 1 & (1, +\infty) \\
+\hline
+f'(x) & + & 0 & - & \nexists & + & 0 & - & \nexists & + \\
+f(x) & \nearrow & \max & \searrow & \min & \nearrow & \max & \searrow & \min & \nearrow
+\end{array}
+\]
+\begin{itemize}
+    \item Локални минимуми: $x = 0$, $x = 1$.
+    \item Локални максимуми: $x = -\sqrt{\frac{13}{18}}$, $x = \sqrt{\frac{5}{18}}$.
+\end{itemize}
+
+Да разгледаме дали $f(x)$ има НГС и НМС:
+\[
+\lim_{x \to \infty} f(x) = \lim_{x \to \infty} (9|x^2 - x| - 2)e^{2x} = \infty \implies f(x) \text{ няма НГС}.
+\]
+За границата при $x \to -\infty$ получаваме неопределеност от вида $[\infty \cdot 0]$:
+\[
+\lim_{x \to -\infty} (9|x^2 - x| - 2)e^{2x} = \lim_{x \to -\infty} \frac{9|x^2 - x| - 2}{e^{-2x}} = \left[\frac{\infty}{\infty}\right] = \lim_{x \to -\infty} \frac{9x^2 - 9x - 2}{e^{-2x}}.
+\]
+Прилагаме правилото на Лопитал:
+\[
+\lim_{x \to -\infty} \frac{9x^2 - 9x - 2}{e^{-2x}} \stackrel{\text{Лопитал}}{=} \lim_{x \to -\infty} \frac{18x - 9}{-2e^{-2x}} = \lim_{x \to -\infty} \frac{18}{4e^{-2x}} = 0.
+\]
+Пресмятаме стойностите в локалните минимуми:
+\[
+f(0) = -2, \qquad f(1) = -2e^2.
+\]
+Тъй като $-2e^2 < -2 < 0$, следва, че функцията достига своята най-малка стойност в $x = 1$:
+\[
+\min_{x \in \mathbb{R}} f(x) = f(1) = -2e^2.
+\]
+\end{solution}
+
+\paragraph{Пример.} Нека $f(x) = e^x$. Тогава
+\[
+\lim_{x \to -\infty} f(x) = 0 \implies \inf \{f(x) \mid x \in \mathbb{R}\} = 0,
+\]
+но $f(x)$ няма НМС.
+
+\begin{theorem}{Теорема на Вайерщрас}{thm:weierstrass}
+Нека $f: [a, b] \to \mathbb{R}$ е непрекъсната функция. Тогава $f$ е ограничена и съществуват $x_{\min} \in [a, b]$ и $x_{\max} \in [a, b]$ такива, че:
+\[
+f(x_{\min}) = \inf \{f(x) \mid x \in [a, b]\} \quad \text{и} \quad f(x_{\max}) = \sup \{f(x) \mid x \in [a, b]\}.
+\]
+\end{theorem}
+
+Кандидати за $x_{\max}$ (съответно $x_{\min}$) са локалните максимуми (съответно локалните минимуми), както и краищата на затворения интервал $[a, b]$.
+
+\section*{Изпъкналост}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    % Изпъкнал многоъгълник
+    \begin{scope}
+        \draw[thick] (0,0.9) -- (1.1,2.0) -- (2.6,1.4) -- (2.3,0.1) -- (0.6,-0.1) -- cycle;
+        \draw[thick, green!60!black] (0.5,0.4) -- (2.1,1.3);
+        \fill[green!60!black] (0.5,0.4) circle (1.5pt) (2.1,1.3) circle (1.5pt);
+        \draw[thick, red!80!black] (0.8,1.5) -- (1.9,0.3);
+        \fill[red!80!black] (0.8,1.5) circle (1.5pt) (1.9,0.3) circle (1.5pt);
+        \node[below] at (1.3,-0.3) {изпъкнал многоъгълник};
+    \end{scope}
+
+    % Вдлъбнат многоъгълник
+    \begin{scope}[xshift=5.5cm]
+        \draw[thick] (0,2.0) -- (2.4,2.0) -- (2.4,0.0) -- (0,0.0) -- (1.1,1.0) -- cycle;
+        \draw[thick, green!60!black] (0.35,1.8) -- (0.35,0.2);
+        \fill[green!60!black] (0.35,1.8) circle (1.5pt) (0.35,0.2) circle (1.5pt);
+        \node[below] at (1.2,-0.3) {вдлъбнат многоъгълник};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}{Изпъкнало множество}{def:convex-set}
+Нека $S \subseteq \mathbb{R}^2$ е множество. Казваме, че $S$ е \emph{изпъкнало}, ако:
+\[
+\forall x, y \in S, \ \forall t \in [0, 1] : \ x \cdot t + y(1 - t) \in S.
+\]
+\end{definition}
+
+\begin{definition}{Епиграфика на функция}{def:epigraph}
+Нека $f: D \to \mathbb{R}$, $D \subseteq \mathbb{R}$. \emph{Епиграфика} на $f$ наричаме множеството:
+\[
+\operatorname{epi}(f) := \{(x, y) \in \mathbb{R}^2 \mid x \in D, \ y \in \mathbb{R}, \ y \ge f(x)\}.
+\]
+\end{definition}
+
+\begin{definition}{Изпъкнала функция}{def:convex-function}
+Нека $f: D \to \mathbb{R}$, $D \subseteq \mathbb{R}$. Функцията $f$ наричаме \emph{изпъкнала}, ако $\operatorname{epi}(f)$ е изпъкнало множество.
+\end{definition}
+
+\begin{theorem}{Твърдение}{thm:convexity-second-deriv}
+Нека $f$ е два пъти диференцируема в $(a, b)$. Тогава:
+\begin{enumerate}
+    \item[а)] $f$ е изпъкнала в $(a, b) \iff f''(x) \ge 0$ за $\forall x \in (a, b)$;
+    \item[б)] $f$ е вдлъбната в $(a, b) \iff f''(x) \le 0$ за $\forall x \in (a, b)$.
+\end{enumerate}
+\end{theorem}
+
+\section*{Асимптоти}
+
+\subsection*{а) Вертикална асимптота}
+Казваме, че правата $x = x_0$, $x_0 \in \mathbb{R}$ е вертикална асимптота, ако:
+\[
+\lim_{\substack{x \to x_0 \\ x < x_0}} f(x) = \pm \infty \quad \text{или} \quad \lim_{\substack{x \to x_0 \\ x > x_0}} f(x) = \pm \infty.
+\]
+
+\subsection*{б) Наклонена асимптота}
+Казваме, че правата $y = kx + n$ е наклонена асимптота на $f$ при $x \to +\infty$ ($x \to -\infty$), ако:
+\[
+\lim_{\substack{x \to +\infty \\ (x \to -\infty)}} \bigl[f(x) - (kx + n)\bigr] = 0.
+\]
+Коефициентите се намират чрез границите:
+\[
+k = \lim_{\substack{x \to \infty \\ (x \to -\infty)}} \frac{f(x)}{x}, \qquad n = \lim_{\substack{x \to \infty \\ (x \to -\infty)}} \bigl[f(x) - kx\bigr].
+\]
+Ако $k = 0$, то $y = n$ се нарича \emph{хоризонтална асимптота}.
+
+\section*{Изследване на функция}
+\begin{enumerate}
+    \item[(1)] ДМ;
+    \item[(2)] четност, периодичност;
+    \item[(3)] асимптоти;
+    \item[(4)] $f' \to$ монотонност, локални екстремуми;
+    \item[(5)] $f'' \to$ изпъкналост, инфлексни точки;
+    \item[(6)] скициране на графиката.
+\end{enumerate}
+
+\begin{problembox}{Задача 4}
+Да се изследва функцията $f(x) = \dfrac{x^3}{x^2 - 4}$.
+\end{problembox}
+
+\begin{solution}
+\textbf{(1) ДМ:} $x \in (-\infty, -2) \cup (-2, 2) \cup (2, \infty)$.
+
+\textbf{(2) Четност и периодичност:} Функцията $f$ не е периодична. Проверяваме за четност:
+\[
+f(-x) = \frac{(-x)^3}{(-x)^2 - 4} = -\frac{x^3}{x^2 - 4} \implies f(x) = -f(-x) \implies f \text{ е нечетна}.
+\]
+
+\textbf{(3) Асимптоти:} Знакът на $f(x)$ се разпределя по следния начин: $f(x) < 0$ за $x \in (-\infty, -2) \cup (0, 2)$ и $f(x) > 0$ за $x \in (-2, 0) \cup (2, \infty)$. Намираме едностранните граници около точките на прекъсване $x = \pm 2$:
+\[
+\lim_{\substack{x \to -2 \\ x < -2}} \frac{x^3}{x^2 - 4} = -\infty, \qquad \lim_{\substack{x \to -2 \\ x > -2}} f(x) = \infty,
+\]
+\[
+\lim_{\substack{x \to 2 \\ x < 2}} f(x) = -\infty, \qquad \lim_{\substack{x \to 2 \\ x > 2}} f(x) = \infty.
+\]
+Следователно правите $x = -2$ и $x = 2$ са вертикални асимптоти.
+
+Търсим наклонени асимптоти:
+\[
+\lim_{x \to \infty} \frac{f(x)}{x} = \lim_{x \to \infty} \frac{x^3}{x(x^2 - 4)} = 1, \qquad \lim_{x \to -\infty} \frac{f(x)}{x} = 1 \implies k = 1.
+\]
+\[
+\lim_{x \to \pm\infty} \bigl(f(x) - kx\bigr) = \lim_{x \to \pm\infty} \left(\frac{x^3}{x^2 - 4} - 1 \cdot x\right) = \lim_{x \to \pm\infty} \frac{4x}{x^2 - 4} = 0 = n.
+\]
+Следователно правата $y = x$ е наклонена асимптота.
+
+\textbf{(4) Монотонност и локални екстремуми:} Намираме първата производна:
+\[
+f'(x) = \frac{3x^2(x^2 - 4) - 2x \cdot x^3}{(x^2 - 4)^2} = \frac{x^4 - 12x^2}{(x^2 - 4)^2} = \frac{x^2(x^2 - 12)}{(x^2 - 4)^2} = \frac{x^2(x - 2\sqrt{3})(x + 2\sqrt{3})}{(x^2 - 4)^2}.
+\]
+От $f'(x) = 0 \iff x = 0, \ x = \pm 2\sqrt{3}$ (критични точки).
+
+Знакът на $f'(x)$ определя интервалите на монотонност:
+\begin{itemize}
+    \item $f(x) \nearrow$ в $x \in (-\infty, -2\sqrt{3}) \cup (2\sqrt{3}, \infty)$;
+    \item $f(x) \searrow$ в $x \in (-2\sqrt{3}, -2) \cup (-2, 0) \cup (0, 2) \cup (2, 2\sqrt{3})$.
+\end{itemize}
+Екстремуми:
+\begin{itemize}
+    \item Локален максимум: $x = -2\sqrt{3}$, $f(-2\sqrt{3}) = \dfrac{-24\sqrt{3}}{12 - 4} = -3\sqrt{3}$.
+    \item Локален минимум: $x = 2\sqrt{3}$, $f(2\sqrt{3}) = 3\sqrt{3}$.
+\end{itemize}
+
+\textbf{(5) Изпъкналост и инфлексни точки:} Намираме втората производна:
+\begin{align*}
+f''(x) &= \frac{(4x^3 - 24x)(x^2 - 4)^2 - (x^4 - 12x^2) \cdot 2(x^2 - 4) \cdot 2x}{(x^2 - 4)^4} \\
+&= \frac{4x(x^2 - 6)(x^2 - 4) - 4x \cdot x^2(x^2 - 12)}{(x^2 - 4)^3} \\
+&= \frac{4x(x^4 - 10x^2 + 24 - x^4 + 12x^2)}{(x^2 - 4)^3} \\
+&= \frac{8x(x^2 + 12)}{(x^2 - 4)^3}.
+\end{align*}
+Тъй като $x^2 + 12 > 0$ за $\forall x \in \mathbb{R}$, знакът на $f''(x)$ се определя от $x$ и $(x^2 - 4)^3$:
+\begin{itemize}
+    \item $f(x)$ е изпъкнала за $x \in (-2, 0) \cup (2, \infty)$;
+    \item $f(x)$ е вдлъбната за $x \in (-\infty, -2) \cup (0, 2)$.
+\end{itemize}
+Инфлексна точка: $x = 0$, $f(0) = 0$.
+
+Обобщена таблица:
+\[
+\begin{array}{c|ccccccccccc}
+x & (-\infty, -2\sqrt{3}) & -2\sqrt{3} & (-2\sqrt{3}, -2) & -2 & (-2, 0) & 0 & (0, 2) & 2 & (2, 2\sqrt{3}) & 2\sqrt{3} & (2\sqrt{3}, +\infty) \\
+\hline
+f' & + & 0 & - & \nexists & - & 0 & - & \nexists & - & 0 & + \\
+f'' & - & - & - & \nexists & + & 0 & - & \nexists & + & + & + \\
+\hline
+f & \nearrow, \ \frown & -3\sqrt{3} & \searrow, \ \frown & \mp\infty & \searrow, \ \smile & 0 & \searrow, \ \frown & \mp\infty & \searrow, \ \smile & 3\sqrt{3} & \nearrow, \ \smile
+\end{array}
+\]
+Правата $y = x$ е наклонена асимптота.
+
+\textbf{(6) Скица на графиката:}
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm, y=0.52cm]
+    % Координатни оси
+    \draw[->] (-6.3,0) -- (6.5,0) node[right] {$x$};
+    \draw[->] (0,-9.8) -- (0,9.8) node[above] {$y$};
+
+    % Вертикални асимптоти x = -2 и x = 2
+    \draw[dashed, gray] (-2,-9.5) -- (-2,9.5);
+    \draw[dashed, gray] (2,-9.5) -- (2,9.5);
+
+    % Наклонена асимптота y = x
+    \draw[dashed, red] (-6.0,-6.0) -- (6.0,6.0) node[right] {$y = x$};
+
+    % Графика на f(x) = x^3 / (x^2 - 4)
+    \draw[thick, smooth, domain=-6.0:-2.3, samples=70]
+        plot (\x, {(\x)*(\x)*(\x) / ((\x)*(\x) - 4)});
+    \draw[thick, smooth, domain=-1.82:1.82, samples=70]
+        plot (\x, {(\x)*(\x)*(\x) / ((\x)*(\x) - 4)});
+    \draw[thick, smooth, domain=2.3:6.0, samples=70]
+        plot (\x, {(\x)*(\x)*(\x) / ((\x)*(\x) - 4)});
+
+    % Характерни точки и означения
+    \fill ({-2*sqrt(3)}, {-3*sqrt(3)}) circle (1.8pt);
+    \fill ({2*sqrt(3)}, {3*sqrt(3)}) circle (1.8pt);
+    \fill (0,0) circle (1.8pt);
+
+    \draw ({-2*sqrt(3)}, 0.25) -- ({-2*sqrt(3)}, -0.25) node[below, font=\small] {$-2\sqrt{3}$};
+    \draw (-2, 0.25) -- (-2, -0.25) node[below, fill=white, inner sep=1.5pt, font=\small] {$-2$};
+    \node[below left, font=\small] at (0,0) {$0$};
+    \draw (2, 0.25) -- (2, -0.25) node[below, fill=white, inner sep=1.5pt, font=\small] {$2$};
+    \draw ({2*sqrt(3)}, 0.25) -- ({2*sqrt(3)}, -0.25) node[below, font=\small] {$2\sqrt{3}$};
+
+    \draw (0.18, {3*sqrt(3)}) -- (-0.18, {3*sqrt(3)}) node[left, font=\small] {$3\sqrt{3}$};
+    \draw (0.18, {-3*sqrt(3)}) -- (-0.18, {-3*sqrt(3)}) node[left, font=\small] {$-3\sqrt{3}$};
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\section*{За домашно}
+
+\begin{problembox}{За домашно}
+Да се изследват функциите:
+\begin{enumerate}
+    \item $f(x) = \dfrac{(x - 5)^3}{(x - 7)^2}$
+    \item $f(x) = (x + 1)\left(\dfrac{x - 1}{x - 2}\right)^2$
+    \item $f(x) = x - 2\operatorname{arctg} x$
+\end{enumerate}
+\end{problembox}
